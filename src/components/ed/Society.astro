@@ -1,0 +1,54 @@
+---
+/* The society page: gossip about the parts of a page, set like a celebrity front. */
+import Photo from '../Photo.astro';
+import Folio from '../Folio.astro';
+---
+<section class="stock s-white sec soc" aria-labelledby="soc-h">
+  <div class="wrap">
+    <Folio page="A11, cont." desk="Society" />
+    <h2 id="soc-h">The Hook</h2>
+    <div class="grid">
+      <div class="col">
+        <article><h3>The headline everyone's talking about</h3>
+          <p>She walked onto the homepage and the whole page went quiet. Eight words. No adjectives. Nothing to explain. Competitors have tried to copy her since. None of them knew what they were selling, so none of them could.</p></article>
+        <figure><Photo name="soc-1" sizes="(max-width:860px) 50vw, 22vw" pos="50% 25%" /><figcaption>The Headline. Seen above the fold.</figcaption></figure>
+        <article><h3>The Adjective: seen everywhere, remembered nowhere</h3>
+          <p>At every launch, on every deck, in every bio. Ask anyone what he said and they can't quite remember. He was last heard calling something "innovative" on a product page in the suburbs.</p></article>
+      </div>
+      <div class="mid">
+        <figure class="s-lead"><Photo name="soc-group" sizes="(max-width:860px) 100vw, 50vw" pos="50% 35%" /><figcaption>On the stairs: The Headline, The Subhead, The Button and The Promise. The Adjective was not invited.</figcaption></figure>
+        <h3 class="hook">Two words, seven letters. <em>Say them and I'm yours.</em></h3>
+        <p class="two">Every page in town has been flirting with the reader for months. Slideshows. Pop-ups. A chat window that says hello before anyone has said anything. The reader was not impressed. Then one page tried something nobody had tried in years. It said what it was, said what it cost, and asked once. The two words? <b>Book now.</b> The reader did.</p>
+        <figure class="car"><Photo name="soc-car" sizes="(max-width:860px) 50vw, 22vw" pos="50% 50%" /><figcaption>The Adjective's other car. Gleaming, unmistakable, parked where nobody looked.</figcaption></figure>
+      </div>
+      <div class="col">
+        <article><h3>The Button: one ask, never two</h3>
+          <p>Insiders say The Button has turned down every offer to share the page with a second button. "Two asks," says a friend, "is no asks."</p></article>
+        <figure><Photo name="soc-2" sizes="(max-width:860px) 50vw, 22vw" pos="50% 25%" /><figcaption>The Button. One of a kind.</figcaption></figure>
+        <article><h3>The Proof has a source for everything</h3>
+          <p>Ask The Proof where he was last night and he'll show you the receipt. Ask again and he'll show you a second one.</p></article>
+        <figure><Photo name="soc-3" sizes="(max-width:860px) 50vw, 22vw" pos="50% 25%" /><figcaption>The Proof, with the receipts.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  h2{font:400 clamp(64px,12vw,190px)/.86 var(--didone);text-transform:uppercase;letter-spacing:.14em;text-align:center;border-bottom:4px double;padding-bottom:.08em;margin-bottom:clamp(18px,2vw,28px)}
+  .grid{display:grid;grid-template-columns:1fr 2.05fr 1fr;gap:var(--gap)}
+  .col{display:flex;flex-direction:column;gap:18px}
+  .col+.mid,.mid+.col{border-left:1px solid;padding-left:var(--gap)}
+  .mid{display:flex;flex-direction:column;gap:16px}
+  h3{font:italic 700 clamp(20px,1.6vw,24px)/1.08 var(--text);text-transform:uppercase;margin-bottom:8px}
+  article p,.two{font-size:16px;line-height:1.42;text-align:justify;hyphens:auto}
+  figure :global(.ph){aspect-ratio:3/4}
+  figure :global(img){filter:grayscale(1) contrast(1.45) brightness(1.04)}
+  figcaption{font:400 13px/1.3 var(--grotesk);margin-top:6px}
+  .s-lead :global(.ph){aspect-ratio:4/3}
+  figure.car :global(.ph){aspect-ratio:3/2}
+  .hook{font:400 clamp(28px,2.8vw,44px)/1 var(--didone);text-transform:uppercase;text-align:center;border-block:1px solid;padding:14px 0;margin:0}
+  .hook em{display:block;font-style:italic;text-transform:none}
+  .two{columns:2;column-gap:var(--gap);column-rule:1px solid}
+  .two b{font-family:var(--didone);font-size:1.3em;font-weight:400}
+  @media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;grid-row:1;border:0!important;padding:0!important}.col+.mid,.mid+.col{border:0;padding:0}h2{letter-spacing:.06em}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}.two{columns:1}}
+</style>

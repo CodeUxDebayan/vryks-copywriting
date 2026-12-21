@@ -1,0 +1,33 @@
+---
+import Vacancy from '../components/ed/Vacancy.astro';
+import '../styles/inner.css';
+import Base from '../layouts/Base.astro';
+import Folio from '../components/Folio.astro';
+import Photo from '../components/Photo.astro';
+const models = [
+  { t: 'Creative Breakthrough', l: 'One brief. One team. One outcome.', b: "A new website, a launch, a rebrand's words or a campaign, on a fixed scope.", x: ['Fixed scope and agreed timeline', 'Milestone-based delivery', 'Direct access to your lead writer', 'The words are yours on completion'] },
+  { t: 'Studio Membership', l: 'Your writing desk, every month.', b: 'Posts, scripts, emails and pages on a monthly scope, from writers who already know your voice.', x: ['Writers who know your brand', 'Monthly scope that flexes with your calendar', 'Monthly review of what worked and what to write next', 'Priority turnaround'] },
+  { t: 'Creative Residency', l: 'Writers inside your team.', b: 'Senior writers embedded with your marketing team, working to your annual plan.', x: ['Your voice guide written, kept and enforced', 'An annual content and messaging roadmap', 'Executive-level involvement', 'A team embedded in yours'] },
+];
+---
+<Base title="Hire a Copywriting Studio: How It Works | VRYKS Copy" fonts={['banner']} stock="s-butter"
+  description="Three ways to work with VRYKS Copy: one project, a monthly writing desk, or writers inside your team. Every scope priced after a 45-minute session.">
+  <section class="stock s-butter u-hero"><div class="wrap">
+    <h1>Three ways to work with us.</h1>
+    <p>One project, a monthly writing desk, or writers inside your team.</p>
+    <Photo name="newsroom" eager q={40} sizes="100vw" pos="50% 45%" />
+  </div></section>
+  <section class="stock s-butter sec subs"><div class="wrap">
+    <Folio page="F2" desk="Subscriptions" />
+    <ul>{models.map((m, i) => <li class={`sub sub${i + 1}`}><h2>{m.t}</h2><p class="l">{m.l}</p><p>{m.b}</p><ul>{m.x.map((x) => <li>{x}</li>)}</ul></li>)}</ul>
+  </div></section>
+  <section class="stock s-white sec price"><div class="wrap">
+    <h2>Why there's <i>no</i> price list.</h2>
+    <p class="drop">A homepage for a new brand and a launch across three markets are different jobs. We'd rather price the job you have than sell you a package you don't need. After the Working Session, you get a written scope and price before anything starts.</p>
+  </div></section>
+  <Vacancy />
+
+  <section class="stock s-beige placard"><div class="wrap"><div class="plate s-black">
+    <h2><span class="q1">Not sure</span> <span class="q2">which</span> <span class="q3">fits?</span></h2>
+    <p>That's part of the Working Session.</p><a class="btn" href="/start">Book a Working Session</a></div></div></section>
+</Base>

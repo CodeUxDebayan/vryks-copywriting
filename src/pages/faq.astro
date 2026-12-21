@@ -1,0 +1,25 @@
+---
+import DearDesk from '../components/ed/DearDesk.astro';
+import '../styles/inner.css';
+import Base from '../layouts/Base.astro';
+import Folio from '../components/Folio.astro';
+import Photo from '../components/Photo.astro';
+import { faq } from '../data/site';
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title="Copywriting FAQ: AI, Voice, Revisions, Pricing | VRYKS Copy" fonts={['didone', 'didone-i']} stock="s-lilac"
+  description="Straight answers on copywriting vs content writing, how VRYKS Copy uses AI, writing in your voice, ownership, revisions and pricing.">
+  <section class="stock s-lilac sec agony"><div class="wrap">
+    <Folio page="G1" desk="The Advice Column" />
+    <div class="a-grid">
+      <div class="a-head"><h1>Questions people ask before they hire a writer.</h1><Photo name="telephone" sizes="(max-width:860px) 100vw, 33vw" /></div>
+      <dl>{faq.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}</dl>
+    </div>
+  </div></section>
+  <DearDesk />
+
+  <section class="stock s-white over"><div class="wrap">
+    <div class="q" aria-hidden="true"><i>?</i><i>?</i><i>?</i></div>
+    <div><h2>Still have a question? <em>Ask it on the call.</em></h2><a class="btn" href="/start">Book a Working Session</a></div></div></section>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+</Base>

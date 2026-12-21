@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { name: string; alt?: string; class?: string; sizes?: string; eager?: boolean; pos?: string; q?: number; ink?: boolean }
+const { name, alt = '', class: cls = '', sizes = '50vw', eager = false, pos = '50% 35%', q = 62, ink = true } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,png}', { eager: true });
+const hit = Object.entries(all).find(([k]) => k.split('/').pop()!.replace(/\.\w+$/, '') === name)?.[1].default;
+const widths = hit ? [360, 640, 960, 1400].filter((w) => w <= hit.width) : [];
+---
+<span class:list={['ph', ink && 'ink-photo', cls]}>
+  {hit && <Image src={hit} alt={alt} widths={widths.length ? widths : [hit.width]} sizes={sizes} quality={q} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" style={`object-position:${pos}`} />}
+</span>

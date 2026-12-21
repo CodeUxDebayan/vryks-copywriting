@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import Menu from '../components/Menu.astro';
+import Footer from '../components/Footer.astro';
+import { nav } from '../data/site';
+interface Props { title: string; description: string; home?: boolean; fonts?: string[]; noindex?: boolean; stock?: string }
+const { title, description, home = false, fonts = ['banner'], noindex = false, stock = 's-beige' } = Astro.props;
+const links = ['/what-we-write', '/scripts', '/how-we-write', '/work', '/faq'].map((h) => nav.find((n) => n.href === h)!);
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title><meta name="description" content={description} />
+  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ddd2bc" />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  {fonts.map((f) => <link rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossorigin />)}
+  <script is:inline>document.documentElement.classList.add('js');for(const e of['pageswap','pagereveal'])addEventListener(e,(v)=>{const t=v.viewTransition;if(t)for(const k of['ready','finished'])t[k].catch(()=>{})})</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class:list={['bar stock', stock, home && 'quiet']}>
+    <button type="button" data-menu aria-haspopup="dialog"><i aria-hidden="true"></i>Menu</button>
+    <nav aria-label="Main">{links.map((l) => <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>)}</nav>
+    <a class="bar-name" href="/" aria-label="Vryks Copy, home">Vryks Copy</a>
+    <a class="bar-cta" href="/start">Book a Working Session</a>
+  </header>
+  <main id="main"><slot /></main>
+  <Footer full={home} />
+  <Menu />
+  <script>import '../scripts/site.ts';</script>
+</body>
+</html>
+<style>
+  .bar{position:sticky;top:0;z-index:20;height:var(--bar);display:flex;align-items:center;gap:26px;padding-inline:var(--edge);border-bottom:1px solid var(--ink);font:500 15px/1 var(--grotesk)}
+  .bar button{background:none;border:0;padding:12px 0;display:flex;align-items:center;gap:9px;font-weight:600}
+  .bar i{width:20px;height:11px;border-block:2px solid;position:relative}
+  .bar nav{display:flex;gap:22px}
+  .bar nav a{text-decoration:none;padding:12px 0}
+  .bar nav a:hover,.bar nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+  .bar-name{position:absolute;left:50%;transform:translateX(-50%);font:400 27px/1 var(--nameplate);text-decoration:none}
+  .bar.quiet .bar-name{visibility:hidden}
+  .bar-cta{margin-left:auto;background:var(--ink);color:var(--paper);align-self:stretch;display:grid;place-items:center;padding:0 var(--edge) 0 20px;margin-right:calc(-1*var(--edge));text-decoration:none;font-weight:600}
+  .bar-cta:hover{text-decoration:underline}
+  @media(max-width:1180px){.bar nav{display:none}}
+  @media(max-width:560px){.bar{gap:12px;font-size:14px}.bar-name{font-size:21px;left:41%}.bar-cta{padding-inline:12px 14px;max-width:138px;text-align:center;line-height:1.1}}
+</style>

@@ -1,0 +1,35 @@
+---
+/* Grand adjective clearance: a sale flyer. */
+const lots = [['Innovative', 'Found on every shelf.'], ['Passionate', 'Millions of careless owners.'], ['World-class', 'World not included.'], ['Leading', 'Leading what? Ask in store.'], ['Trusted', 'By whom? Sold as seen.']];
+const star = Array.from({ length: 32 }, (_, i) => { const a = (i / 32) * Math.PI * 2, r = i % 2 ? 38 : 50; return `${(50 + r * Math.cos(a)).toFixed(1)},${(50 + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+---
+<section class="stock s-butter sec sale" aria-labelledby="sale-h">
+  <div class="wrap">
+    <div class="flyer">
+      <svg class="burst" viewBox="0 0 100 100" aria-hidden="true"><polygon points={star} /></svg>
+      <p class="b-txt" aria-hidden="true">Everything<br />must go</p>
+      <h2 id="sale-h"><span>Grand</span> <span>adjective</span> <span>clearance</span></h2>
+      <p class="sr">Everything must go.</p>
+      <ul>{lots.map(([w, t], i) => <li data-print="land" style={`--i:${i}`}><s>{w}.</s> <span>{t}</span></li>)}</ul>
+      <p class="tag">Take them all away. <b>See what's left to say.</b></p>
+      <a class="lnk" href="/#banned">See the 34 we've already thrown out</a>
+    </div>
+  </div>
+</section>
+<style>
+  .flyer{position:relative;border:6px solid;outline:2px solid;outline-offset:6px;padding:clamp(24px,4vw,64px);background:#fff8dc;text-align:center}
+  h2{font:400 clamp(40px,9vw,150px)/.84 var(--wood);text-transform:uppercase;letter-spacing:-.02em}
+  h2 span{display:block}
+  h2 span:nth-child(2){font-family:var(--tabloid);font-size:1.18em;letter-spacing:.01em}
+  .burst{position:absolute;right:clamp(-30px,-2vw,-10px);top:clamp(-40px,-3vw,-16px);width:clamp(130px,15vw,220px);fill:var(--red);stroke:var(--ink);stroke-width:1.2;transform:rotate(12deg)}
+  .b-txt{position:absolute;right:clamp(-30px,-2vw,-10px);top:clamp(-40px,-3vw,-16px);width:clamp(130px,15vw,220px);aspect-ratio:1;display:grid;place-items:center;font:400 clamp(15px,1.5vw,23px)/.95 var(--tabloid);text-transform:uppercase;color:#fff;transform:rotate(12deg)}
+  ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;border-block:3px solid;margin:clamp(20px,3vw,40px) 0}
+  li{padding:18px 14px;display:grid;gap:8px}
+  li+li{border-left:1px solid}
+  s{font:400 clamp(30px,2.8vw,44px)/1 var(--banner);text-transform:uppercase;text-decoration-color:var(--red);text-decoration-thickness:.12em}
+  li span{font-style:italic}
+  .tag{font:400 clamp(26px,3vw,48px)/1.05 var(--didone)}
+  .tag b{font-weight:400;font-style:italic;display:block}
+  .lnk{display:inline-block;margin-top:18px;font:600 16px/1.2 var(--grotesk)}
+  @media(max-width:620px){li+li{border-left:0;border-top:1px solid}.burst,.b-txt{width:110px;top:-30px;right:-8px}}
+</style>

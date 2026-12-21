@@ -1,0 +1,41 @@
+---
+import { nav, site } from '../data/site';
+const { full = false } = Astro.props;
+const sisters = [['VRYKS Marketing', site.urls.marketing], ['VRYKS Design', site.urls.design], ['VRYKS Art Direction', site.urls.artDirection], ['VRYKS Creative Direction', site.urls.creativeDirection]] as const;
+---
+<footer class:list={['stock s-black', full ? 'full' : 'brief']}>
+  <div class="wrap">
+    {full && <p class="line">Words are free now. <i>The right ones aren't.</i></p>}
+    <div class="grid">
+      <p class="about">VRYKS Copy is the writing practice of VRYKS, a creative and media studio. Strategy · Creative · Content · Technology · Production · Growth. One studio.</p>
+      <ul class="links">{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      <div class="where">
+        <p>Kolkata · <span data-clock>--:--</span> IST · Writers in</p>
+        <p>{site.contactEmail && <><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> · </>}Est. India. Operating globally.</p>
+      </div>
+    </div>
+    <p class="need">Need the words to reach people? VRYKS Marketing runs the channels.</p>
+    <ul class="sisters">
+      {sisters.map(([n, u]) => { const t = n.replace('VRYKS ', ''); return <li>{u ? <a href={u}><b>VRYKS</b><span>{t}</span></a> : <span class="mark"><b>VRYKS</b><span>{t}</span></span>}</li>; })}
+    </ul>
+    {site.urls.studio && <p class="need"><a href={site.urls.studio}>The whole studio</a></p>}
+  </div>
+  {full && <div class="giant" aria-hidden="true">Vryks Copy</div>}
+  <p class="legal wrap">© VRYKS {new Date().getFullYear()}</p>
+</footer>
+<style>
+  footer{padding-top:var(--sec);overflow:hidden}
+  .brief{padding-top:34px}.brief .need{margin-top:26px}.brief .sisters li{padding:12px 10px}.brief .sisters b{display:inline;font-size:26px;margin-right:7px}.brief .legal{padding-top:18px}
+  .line{font:400 clamp(38px,6vw,92px)/.98 var(--didone);letter-spacing:-.02em;margin-bottom:clamp(32px,5vw,72px)}
+  .grid{display:grid;grid-template-columns:5fr 4fr 3fr;gap:var(--gap);border-top:1px solid;padding-top:18px}
+  .about{max-width:30em}
+  .links{columns:2}.links a{display:inline-block;padding:5px 0;text-decoration:none}.links a:hover{text-decoration:underline}
+  .need{margin-top:clamp(32px,4vw,56px);padding-bottom:14px}
+  .sisters{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid}
+  .sisters li{padding:22px 16px 20px;text-align:center}.sisters li+li{border-left:1px solid}
+  .sisters a{text-decoration:none}.sisters b{display:block;font:400 clamp(30px,3.4vw,50px)/.95 var(--banner)}
+  .sisters li span span,.sisters a span{font:500 15px/1.2 var(--grotesk)}
+  .giant{font:400 22.2vw/.8 var(--nameplate);text-align:center;white-space:nowrap;margin-top:.22em;color:transparent;background:linear-gradient(#f1ede3 25%,#f1ede300 98%);-webkit-background-clip:text;background-clip:text;padding-bottom:.18em}
+  .legal{padding:0 0 20px;font-size:15px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}.sisters{grid-template-columns:1fr 1fr}.sisters li+li:nth-child(3){border-left:0}.sisters li:nth-child(n+3){border-top:1px solid}}
+</style>

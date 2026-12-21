@@ -1,0 +1,278 @@
+---
+import '../styles/home.css';
+import Base from '../layouts/Base.astro';
+import Folio from '../components/Folio.astro';
+import Photo from '../components/Photo.astro';
+import Checker from '../components/Checker.astro';
+import Almanac from '../components/ed/Almanac.astro';
+import Pencil from '../components/ed/Pencil.astro';
+import AdWall from '../components/ed/AdWall.astro';
+import Comic from '../components/ed/Comic.astro';
+import Society from '../components/ed/Society.astro';
+import { site, banned, steps, homeFaq, wontDo } from '../data/site';
+
+const weather = [
+  { what: 'The homepage', how: 'They just leave.', y: 22 },
+  { what: 'The ad', how: 'Gets skipped.', y: 44 },
+  { what: 'The email', how: 'Stays unopened.', y: 66 },
+  { what: 'The deck', how: `Gets a polite "we'll get back to you".`, y: 88 },
+];
+const features = [
+  { n: '', t: "Researched before it's written.", d: 'We find what your buyers actually care about first. The copy is built on that, not on adjectives.' },
+  { n: '1,819', t: 'Hooks backed by 1,819 data points.', d: 'Every opener is tested against our hook library and the views each hook earned. Evidence first, taste second.' },
+  { n: '', t: 'Your voice, written down.', d: "A voice card for your brand: the words you own, the words you'd never use. Every writer, every channel, one voice." },
+  { n: '3', t: 'Three strategies, not three drafts.', d: "Every brief comes back three ways: one that confronts, one that makes people curious, one that teaches. We tell you which we'd pick, and why." },
+  { n: '35', t: '35 checks before you see it.', d: 'Facts, voice, banned words, reading level, the hook, the ask. Nothing embarrassing reaches your customers.' },
+  { n: '', t: 'Every fact sourced. Every quote verified.', d: 'No invented stats. No misattributed quotes. Copy you can defend in any comment section.' },
+  { n: '', t: 'Scripts the editor can cut from.', d: 'Every script arrives with timing, voiceover, on-screen text and visual notes. The director and the editor start from the same page.' },
+  { n: '', t: 'Words, design and film in one studio.', d: 'When the copy needs a layout, a shoot or a website, VRYKS makes it. No hunting for the next supplier.' },
+];
+const ads = [
+  ['Website and landing pages', "Pages that tell a visitor they're in the right place within five seconds."],
+  ['Brand voice and messaging', 'The lines your brand owns, and the guide that keeps everyone saying them.'],
+  ['Ad copy', 'Meta, Google, LinkedIn, YouTube, outdoor, print and radio.'],
+  ['Scripts', 'Reels, ad films, brand films, explainers and voiceover.'],
+  ['Social content', 'Carousels, captions, hooks and series people come back for.'],
+  ['SEO and AEO content', 'Articles and guides that rank on Google and get quoted by AI answers.'],
+  ['Email and newsletters', 'Welcome flows, launches, nurture sequences and newsletters people actually open.'],
+  ['Founder ghostwriting', "LinkedIn posts, articles, talks and bios, in the founder's own voice."],
+  ['Sales copy', 'Pitch decks, proposals, outreach emails and one-pagers.'],
+];
+const teams = ['VRYKS Copy', 'An AI tool', 'A freelancer', 'A content agency'];
+const table = [
+  ['Research and fact-checking', 'Every fact sourced, every quote verified', 'Only if you do it', 'Depends on the person', 'Often light'],
+  ['Your voice', 'Built into a voice card, checked on every piece', 'Generic by default', 'Strong, if you find the right one', 'Varies by writer'],
+  ['Strategy behind the words', 'Three strategies per brief, with a recommendation', 'You supply it', 'Rarely included', 'Sometimes'],
+  ['Video scripts', 'Timing, voiceover, on-screen text and visual notes', 'Text only', 'Depends on the person', 'Often outsourced'],
+  ['After the words', 'Design, film and build in the same studio', 'You find a designer', 'You find a designer', 'Sometimes in-house'],
+];
+const bland = ['The same openers.', 'The same three-part lists.', 'The same promise to "transform" something.'];
+---
+<Base title="Copywriting, Content and Scriptwriting Studio | VRYKS Copy" home fonts={['banner', 'nameplate']}
+  description="VRYKS Copy writes websites, ads, reel and film scripts, content, emails and founder posts. Researched first, in your voice, checked on 35 points.">
+
+  <!-- HARD NEWS -->
+  <section class="stock s-beige front">
+    <div class="wrap">
+      <div class="mast">
+        <p class="ear">Copy · Content · Scripts</p>
+        <p class="name" aria-hidden="true">Vryks Copy</p>
+        <p class="ear r">Kolkata <span data-clock>--:--</span> IST<br />Writers in</p>
+      </div>
+      <div class="dateline"><span>Est. India</span><span data-today></span><span>Operating globally</span></div>
+      <h1><span>Your product is brilliant.</span> <span class="b">Your copy is beige.</span></h1>
+      <hr class="thick" />
+      <div class="lead">
+        <div class="deck">
+          <p>VRYKS Copy writes websites, ads, scripts, content and emails for brands that refuse to sound like everyone else. Researched first. Written in your voice. Checked on 35 points before you ever see it.</p>
+          <div class="btns"><a class="btn" href="/start">Book a Working Session</a><a class="btn alt" href="/work">Read our work</a></div>
+          <p class="micro">45 minutes with a VRYKS director. Bring your worst page.</p>
+        </div>
+        <div class="press"><Photo name="press" sizes="(max-width:860px) 100vw, 56vw" ink={false} /><canvas data-press aria-hidden="true"></canvas></div>
+        <div class="reader"><Photo name="reader-cafe" pos="34% 50%" sizes="(max-width:1100px) 640px, 48vw" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS -->
+  <section class="stock s-salmon sec biz">
+    <div class="wrap">
+      <Folio page="A2" desk="Business" />
+      {site.clientLogos.length > 0 && <>
+        <h2>Brands that stopped sounding like everyone else.</h2>
+        <ul class="logos">{site.clientLogos.map((l) => <li><img src={l.src} alt={l.name} loading="lazy" /></li>)}</ul></>}
+      {site.testimonials.length > 0 && <div class="quotes">{site.testimonials.map((t) => <blockquote><p>{t.quote}</p><footer>{t.name}, {t.role}, {t.brand}</footer></blockquote>)}</div>}
+      {site.results.length > 0 && <dl class="figs res">{site.results.map((r) => <div><dt>{r.measured}</dt><dd>{r.number}</dd></div>)}</dl>}
+      <dl class="market">
+        <div class="f1"><dt>hooks studied, with the views each one earned</dt><dd>1,819</dd></div>
+        <div><dt>checks on every piece before you see it</dt><dd>35</dd></div>
+        <div><dt>strategies on every brief</dt><dd>3</dd></div>
+        <div><dt>banned words in anything we send you</dt><dd>0</dd></div>
+      </dl>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="wrap"><i>✱</i><span>Researched first</span><i>✱</i><span>Written in your voice</span><i>✱</i><span>Checked on 35 points</span><i>✱</i></div></div>
+  </section>
+
+  <Almanac />
+
+  <!-- INVESTIGATION: unfolds at the crease, then gets redacted -->
+  <section class="stock s-beige probe" data-track="pin" data-lead=".55">
+    <div class="hold">
+      <div class="sheet">
+        <div class="wrap">
+          <Folio page="A3" desk="Investigation" />
+          <h2>Most copy now could belong to anyone.</h2>
+          <div class="same" aria-hidden="true">{[0, 1, 2, 3, 4].map((c) => <p>{Array.from({ length: 4 }, (_, r) => bland.map((b, k) => (r === c % 2 && k === c % 3 ? <><span class="keep">{b}</span>{' '}</> : `${b} `)))}</p>)}<i class="marker"></i></div>
+          <div class="truth">
+            <p>The same openers. The same three-part lists. The same promise to "transform" something. Readers can't always name it, but they feel it. And they scroll past.</p>
+            <p class="left">Copy that sounds like everyone's sells like everyone's.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEATHER -->
+  <section class="stock s-blue sec wx">
+    <div class="wrap">
+      <Folio page="A4" desk="Weather" />
+      <div class="wx-top">
+        <h2>Bland copy doesn't fail loudly. <em>It fails quietly, every day.</em></h2>
+        <p>Nobody complains about a forgettable homepage.</p>
+      </div>
+      <div class="chart">
+        <svg viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+          {Array.from({ length: 9 }, (_, i) => <path d={`M0 ${14 + i * 12} C 300 ${4 + i * 13}, 420 ${60 + i * 20}, 700 ${70 + i * 19} S 1050 ${118 + i * 15}, 1200 ${124 + i * 15}`} vector-effect="non-scaling-stroke" />)}
+        </svg>
+        <ol>{weather.map((w, i) => <li style={`--y:${w.y}%;--i:${i}`} data-print="land"><h3>{w.what}</h3><p>{w.how}</p></li>)}</ol>
+      </div>
+      <p class="wx-end">You never see the sales you lost, so you keep paying for the words that lost them.</p>
+    </div>
+  </section>
+
+  <!-- EDITORIAL: the reprint -->
+  <section class="reprint" data-track="pin">
+    <div class="hold">
+      <div class="stock s-beige old" aria-hidden="true"><p>Words are free now.<br />The right ones aren't.</p></div>
+      <div class="stock s-white new"><div class="wrap">
+        <h2>Words are free now. <i>The right ones aren't.</i></h2>
+        <p class="drop">VRYKS Copy is the writers' room inside a creative and media studio. We find the one true thing about your product that a buyer would care about, write it the way you'd say it on your best day, and check it on 35 points before it reaches you.</p>
+      </div></div>
+      <div class="drum" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- PHOTOJOURNALISM: contact sheet -->
+  <section class="stock s-black contact" data-track="pin" style={`--n:${steps.length}`}>
+    <div class="hold">
+      <div class="wrap c-head"><h2>How a VRYKS line gets written</h2><a class="btn" href="/how-we-write">See how we write</a></div>
+      <ol class="strip" tabindex="0" aria-label="Six steps">{steps.map((s, i) => (
+        <li>
+          <div class="frame">{s.film ? <span class="ph"><video muted loop playsinline preload="none" data-src={`/video/${s.film}.mp4`} poster={`/video/${s.film}.jpg`} aria-hidden="true" tabindex="-1"></video></span> : <Photo name={s.photo} sizes="(max-width:860px) 80vw, 34vw" ink={false} />}
+            {i === 4 && <svg class="grease" viewBox="0 0 300 200" aria-hidden="true" preserveAspectRatio="none"><path d="M150 10C40 6 6 60 10 108c5 62 90 84 160 80 80-4 124-50 118-100C282 30 200 2 120 18" /></svg>}
+          </div>
+          <p class="fno" aria-hidden="true">{i + 1}<span>{i + 1}A</span></p>
+          <h3>{s.name}</h3><p class="cut">{s.text}</p>
+        </li>))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- CONTENTS -->
+  <section class="stock s-white sec toc">
+    <div class="wrap">
+      <h2>Every line has a job. Here's how we make sure it does it.</h2>
+      <ul>{features.map((f, i) => <li class={`t${i + 1}`}><h3>{f.t}</h3><p>{f.d}</p>{i === 1 && <Photo name="metal-type" q={42} sizes="(max-width:860px) 100vw, 50vw" ink={false} />}{f.n && <b aria-hidden="true">{f.n}</b>}</li>)}</ul>
+    </div>
+  </section>
+
+  <Pencil />
+
+  <!-- CLASSIFIEDS -->
+  <section class="stock s-butter sec cls">
+    <div class="wrap">
+      <Folio page="A8" desk="Classifieds" />
+      <h2>What we write</h2>
+      <ul>
+        {ads.map(([t, d], i) => <li class={`a${i + 1}`}><h3>{t}</h3><p>{d}</p></li>)}
+        <li class="all"><a class="btn" href="/what-we-write">See everything we write</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <AdWall />
+
+  <!-- OBITUARIES -->
+  <section class="stock s-white sec obit" id="banned">
+    <div class="wrap">
+      <Folio page="A9" desk="Obituaries" />
+      <h2>34 words we'll never sell you.</h2>
+      <div class="o-grid">
+        <div>
+          <p class="o-in">Each of these has been used so often it now means nothing. If one turns up in our draft, the draft doesn't reach you.</p>
+          <ul>{banned.map((w) => <li>{w}</li>)}</ul>
+        </div>
+        <Checker />
+      </div>
+    </div>
+  </section>
+
+  <!-- SPORT -->
+  <section class="stock s-mint sec sport">
+    <div class="wrap">
+      <Folio page="A10" desk="Sport" />
+      <div class="sp-head"><h2>Why brands bring their words to a studio.</h2><Photo name="boxing" q={50} sizes="(max-width:860px) 100vw, 34vw" pos="50% 20%" /></div>
+      <table>
+        <thead><tr><td></td>{teams.map((t) => <th scope="col">{t}</th>)}</tr></thead>
+        <tbody>{table.map(([h, ...c]) => <tr><th scope="row">{h}</th>{c.map((x, i) => <td data-team={teams[i]}>{x}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- COMICS -->
+  <section class="stock s-white sec funnies">
+    <div class="wrap">
+      <Folio page="A10, cont." desk="The Funnies" />
+      <Comic title="The Red Pen" sub="in: The Beige Menace" issue="No. 1 · 35 checks" panels={[
+        { photo: 'comic-5', cap: '9.02 a.m. A homepage loads…', say: 'What do they even sell?!', at: 'tr' },
+        { photo: 'comic-4', say: 'Ha! I am Seamless Solutions! Nobody will ever know what you do!', at: 'tlx', pos: '50% 30%' },
+        { photo: 'comic-1', sfx: 'Krak!', say: 'Not on my page!', at: 'tr' },
+        { photo: 'comic-6', cap: 'Thirty-four adjectives, gone.', sfx: 'Blam!', sfxTop: true, say: 'My adjectives!', at: 'ml', pos: '50% 30%' },
+        { photo: 'comic-3', say: 'Say one true thing. Then stop.', at: 'tlx', say2: 'When do we start?', at2: 'trx', span: 2, pos: '50% 100%' },
+      ]} next="Next issue: the return of Synergy!" />
+    </div>
+  </section>
+
+  <!-- PROFILE + PUBLIC NOTICE -->
+  <section class="stock s-lilac sec prof">
+    <div class="wrap">
+      <Folio page="A11" desk="Profile" />
+      <div class="p-grid">
+        <div class="p-pic"><img src="/cutout.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div class="p-txt">
+          <h2>A director on every first call.</h2>
+          <p>The people who shape your words hear your brief first-hand. No sales team in between.</p>
+          <h3>For brands that want to sound like someone.</h3>
+          <p>Founders, consumer brands, international brands, B2B firms, creators and personal brands. Any industry, at any stage. Gambling and adult content excepted.</p>
+        </div>
+        <div class="notice"><h3>What we won't do.</h3><ul>{wontDo.map((w) => <li>{w}</li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <Society />
+
+  <!-- LETTERS -->
+  <section class="stock s-white sec let">
+    <div class="wrap">
+      <Folio page="A12" desk="Letters to the Editor" />
+      <div class="l-grid">
+        <div class="l-head"><h2>Before you book.</h2><a class="btn" href="/faq">All questions</a><Photo name="engraving-hand" class="quill" sizes="22vw" /></div>
+        <dl class="cols">{homeFaq.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}</dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- FICTION TEASER -->
+  <section class="stock s-beige teaser"><div class="wrap">
+    <p class="t-k">Fiction · The Supplement, page S2</p>
+    <h2>Priced by the letter</h2>
+    <p class="t-p">The painter charged ten rupees a letter. Punctuation was free, because he liked it. "World famous premium quality tea," said Bimal, who had owned the stall for nine days. The painter counted under his breath…</p>
+    <a href="/supplement#story">Read the story. It takes two minutes.</a>
+  </div></section>
+
+  <!-- ADVERTISEMENT -->
+  <section class="stock s-beige sec advert">
+    <div class="wrap">
+      <div class="ad-box">
+        <h2>Send us the page you're least proud of.</h2>
+        <div class="ad-pic"><img src="/typewriter.webp" width="1640" height="1908" alt="A typewriter with a blank sheet in it" loading="lazy" decoding="async" /></div>
+        <p class="ad-p">Or the script, the ad, the bio. Then book 45 minutes with a VRYKS director. We'll arrive having read it, and your competitors, and tell you exactly what we'd change first.</p>
+        <div class="coupons">
+          <div><h3>45 minutes</h3><p>with a VRYKS director.</p><a class="btn" href="/start">Book a Working Session</a></div>
+          <div><h3>Not ready to talk?</h3><p>Get the free Brand Audit, with a read of your words included.</p><a class="btn alt" href="/start#audit">Get the free Brand Audit</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

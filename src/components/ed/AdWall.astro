@@ -1,0 +1,144 @@
+---
+/* Small ads, continued: a mail-order page. Halftone ads, a speech-balloon ad, a wanted poster, a coupon. */
+import Photo from '../Photo.astro';
+import Folio from '../Folio.astro';
+const small = [
+  ['LOST.', 'One full stop. Last seen near the end of a very long sentence. Owner can\'t go on without it'],
+  ['FOR SALE.', 'Exclamation marks, box of 400. Bought for a launch. One would have done.'],
+  ['FOUND.', 'A point, in paragraph six. Owner may collect it and move it to paragraph one.'],
+  ['TO LET.', 'Large space above the fold. Previous tenant, a stock photo of a handshake, has left.'],
+  ['SWAP.', 'Eleven features for one reason to care.'],
+  ['FREE TO A GOOD HOME.', '"Welcome to our website." Elderly. Harmless. Does nothing all day.'],
+  ['PERSONAL.', 'To the visitor who left at 11.42: it wasn\'t you. It was the headline.'],
+  ['MISSING.', 'The word "you". Not seen on the About page for some years.'],
+];
+---
+<section class="stock s-beige sec ads" aria-labelledby="ads-h">
+  <div class="wrap">
+    <Folio page="A8, cont." desk="Small Ads" />
+    <h2 id="ads-h" class="sr">Small ads, continued</h2>
+    <div class="wall">
+      <article class="ad talk">
+        <div class="balloons" aria-label="A conversation">
+          <p class="b1">So what do you do?</p>
+          <p class="b2">We empower holistic, data-driven solutions across the ecosystem.</p>
+          <p class="b3">…I'll call you.</p>
+        </div>
+        <h3>Can't say it in one breath?</h3>
+        <p>Neither could he. Get the free Brand Audit: the lines we'd change first, in writing.</p>
+        <a href="/start#audit">Rush me the audit</a>
+      </article>
+
+      <article class="ad mega">
+        <h3><span>Stop</span> shouting!</h3>
+        <Photo name="ht-megaphone" class="ht" sizes="300px" ink={false} pos="50% 50%" />
+        <p>Capitals, exclamation marks and the word "amazing" don't make anyone listen. A plain sentence does.</p>
+        <p class="dept">Dept. 35 · VRYKS Copy, Kolkata</p>
+      </article>
+
+      <article class="ad want">
+        <p class="w0">★ ★ ★</p>
+        <h3>Wanted</h3>
+        <p class="w1">One true thing about your product</p>
+        <hr />
+        <dl>
+          <div><dt>Last seen</dt><dd>in the founder's second answer, just after "I don't know if this is interesting, but".</dd></div>
+          <div><dt>Description</dt><dd>Small. Plain. Usually mistaken for something obvious.</dd></div>
+          <div><dt>Approach with care</dt><dd>Frightened by adjectives.</dd></div>
+        </dl>
+        <p class="reward"><small>Reward</small> a line nobody else can use.</p>
+        <a class="btn" href="/start">Report a sighting</a>
+      </article>
+
+      <ul class="ad small">{small.map(([h, t]) => <li><b>{h}</b> {t}</li>)}</ul>
+
+      <article class="ad clock">
+        <Photo name="ht-clock" class="ht" sizes="200px" ink={false} pos="50% 50%" />
+        <div><h3>The 3-second method</h3>
+        <p>Readers decide in the first line. Every opener we write is tested against 1,819 hooks and the views each one earned.</p></div>
+      </article>
+
+      <article class="ad comma">
+        <h3>Can you spot the missing comma?</h3>
+        <Photo name="ht-magnifier" class="ht" sizes="220px" ink={false} pos="50% 50%" />
+        <p>One comma missing from a law in Maine ended in a $5 million settlement. We run 35 checks on every piece.</p>
+      </article>
+
+      <article class="ad bulb">
+        <Photo name="ht-bulb" class="ht" sizes="160px" ink={false} pos="50% 50%" />
+        <h3>One idea per ad.</h3><p>Not seven. Guaranteed, or we cut it again.</p>
+      </article>
+
+      <article class="ad coupon">
+        <Photo name="ht-scissors" class="ht cut" sizes="120px" ink={false} pos="50% 50%" />
+        <div class="c-txt">
+          <h3><b>Free!</b> The Brand Audit</h3>
+          <p>Clip this coupon, or just click it. Along with your brand and everywhere it shows up online, we'll read your words and send you, in writing, the lines we'd change first. No obligation.</p>
+        </div>
+        <div class="c-form" aria-hidden="true"><span>Name</span><span>Brand</span><span>Website</span></div>
+        <a class="btn" href="/start#audit">Get the free Brand Audit</a>
+      </article>
+    </div>
+  </div>
+</section>
+<style>
+  .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"talk mega want" "small clock want" "small comma want" "small bulb want" "coupon coupon coupon";gap:clamp(10px,1.1vw,16px)}
+  .ad{border:2.5px solid;padding:16px;background:var(--paper)}
+  .talk{grid-area:talk}.mega{grid-area:mega}.want{grid-area:want}.small{grid-area:small}.clock{grid-area:clock}.comma{grid-area:comma}.bulb{grid-area:bulb}.coupon{grid-area:coupon}
+  .ad h3{font:400 clamp(28px,2.6vw,40px)/.92 var(--banner);text-transform:uppercase;margin-bottom:8px}
+  .ad p{font-size:16px;line-height:1.35}
+  .ad a:not(.btn){font:700 15px/1.2 var(--grotesk);text-transform:uppercase;letter-spacing:.04em}
+  /* halftone prints: baked black dots on white, multiplied into the paper */
+  .wall :global(.ht){background:none;mix-blend-mode:multiply}
+  .wall :global(.ht) :global(img){object-fit:contain}
+
+  /* speech balloons, outlined as one shape so the tail joins cleanly */
+  .balloons{display:grid;gap:12px;margin:2px 0 18px;filter:drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink))}
+  .balloons p{position:relative;background:#fff;border-radius:50%/46%;padding:14px 22px 16px;font:400 20px/1.05 var(--comic);text-align:center;width:fit-content;max-width:88%}
+  .balloons p::after{content:"";position:absolute;bottom:-14px;width:22px;height:18px;background:#fff;clip-path:polygon(0 0,100% 0,10% 100%)}
+  .b1,.b3{justify-self:start}.b2{justify-self:end}
+  .b1::after,.b3::after{left:28%}.b2::after{right:28%;transform:scaleX(-1)}
+  .b3{font-size:24px!important}
+
+  .mega{text-align:center;background:var(--ink);color:var(--paper)}
+  .mega h3{font:400 clamp(44px,4.6vw,72px)/.86 var(--tabloid)}
+  .mega h3 span{display:block;color:var(--yellow)}
+  .mega :global(.ht){height:150px;margin:10px auto;mix-blend-mode:screen;filter:invert(1)}
+  .dept{font:600 13px/1.2 var(--grotesk)!important;text-transform:uppercase;letter-spacing:.1em;margin-top:10px}
+
+  .want{background:#ecdcb0 url(/grain.png);background-size:160px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;border-width:6px;outline:2px solid;outline-offset:-14px;padding:28px 24px}
+  .w0{letter-spacing:.6em;font-size:20px!important}
+  .want h3{font:400 clamp(52px,5.2vw,96px)/.8 var(--wood);text-transform:uppercase;letter-spacing:-.02em;margin:0}
+  .w1{font:400 clamp(26px,2.3vw,36px)/1 var(--fell)!important;text-transform:uppercase}
+  .want hr{width:70%;border:0;border-top:4px double;margin:4px 0}
+  .want dl{display:grid;gap:12px;text-align:center}
+  .want dt{font:700 13px/1 var(--grotesk);text-transform:uppercase;letter-spacing:.16em;margin-bottom:4px}
+  .want dd{font:italic 400 18px/1.3 var(--text)}
+  .reward{font:400 clamp(30px,2.6vw,42px)/1 var(--wood)!important;text-transform:uppercase;border-block:3px solid;padding:12px 0;margin-top:auto}
+  .reward small{display:block;font:700 14px/1 var(--grotesk);letter-spacing:.3em;margin-bottom:8px}
+
+  .small{columns:2 150px;column-gap:14px;column-rule:1px solid;font-size:14.5px;line-height:1.3}
+  .small li{break-inside:avoid;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid}
+  .small b{font:400 17px/1 var(--banner)}
+  .small li:nth-child(3){background:var(--ink);color:var(--paper);padding:8px}
+  .small li:nth-child(6){border:2px dashed;padding:8px;text-align:center}
+
+  .clock{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}
+  .clock :global(.ht){height:120px}
+  .clock h3{font:400 30px/.95 var(--gothic)}
+  .comma{text-align:center}
+  .comma h3{font:italic 700 26px/1.05 var(--text);text-transform:none}
+  .comma :global(.ht){height:130px;margin:8px auto}
+  .bulb{display:grid;grid-template-columns:80px 1fr;column-gap:12px;align-items:center;background:var(--ink);color:var(--paper)}
+  .bulb :global(.ht){grid-row:1/3;height:100px;mix-blend-mode:screen;filter:invert(1)}
+  .bulb h3{font:400 30px/.95 var(--tabloid);margin:0}
+
+  .coupon{display:grid;grid-template-columns:auto 5fr 3fr auto;gap:var(--gap);align-items:center;border:3px dashed;background:#fbf7ee}
+  .coupon :global(.ht){width:90px;height:60px;transform:rotate(-90deg)}
+  .coupon h3{font:400 clamp(30px,3vw,48px)/.95 var(--wood);text-transform:none}
+  .coupon h3 b{color:var(--red);font-weight:400}
+  .c-form{display:grid;gap:12px;font:600 13px/1 var(--grotesk);text-transform:uppercase;letter-spacing:.08em}
+  .c-form span{border-bottom:1px solid;padding-bottom:5px}
+  @media(max-width:980px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"talk mega" "want want" "small small" "clock comma" "bulb bulb" "coupon coupon"}.coupon{grid-template-columns:1fr}.c-form{display:none}.coupon :global(.ht){display:none}}
+  @media(max-width:620px){.wall{grid-template-columns:minmax(0,1fr);grid-template-areas:"talk" "mega" "want" "small" "clock" "comma" "bulb" "coupon"}}
+</style>

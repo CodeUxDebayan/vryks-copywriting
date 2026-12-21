@@ -1,0 +1,61 @@
+---
+import { banned } from '../data/site';
+---
+<form class="check" data-banned={JSON.stringify(banned)}>
+  <label for="proof">Paste your homepage copy</label>
+  <textarea id="proof" rows="6" spellcheck="false"></textarea>
+  <button class="btn">Check it</button>
+  <div class="out" role="status" hidden>
+    <p class="verdict"></p>
+    <p class="proofed" tabindex="0" aria-label="Your copy with the banned words struck out"></p>
+    <a class="btn alt" href="/start#audit">Get the free Brand Audit</a>
+  </div>
+</form>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.check')!;
+  const words: string[] = JSON.parse(form.dataset.banned!);
+  // British and American spellings, plurals and simple verb endings; hyphens may be spaces.
+  const one = (w: string) => {
+    const r = w.replace(/[- ]/g, '[-\\s]+').replace('revolutionise', 'revolutioni[sz]e').replace('your', '(?:your|the|their)');
+    if (/e$/.test(w)) return r.replace(/e$/, '') + '(?:e|es|ed|er|ing)';
+    if (/y$/.test(w)) return r.replace(/y$/, '(?:y|ies)');
+    if (/[^s]s$/.test(w)) return r + '?';
+    return r + '(?:e?s|ed|ing)?';
+  };
+  const rx = new RegExp('\\b(?:' + [...words].sort((a, b) => b.length - a.length).map(one).join('|') + ')\\b', 'gi');
+  const box = form.querySelector('textarea')!;
+  const out = form.querySelector<HTMLElement>('.out')!;
+  const verdict = form.querySelector('.verdict')!;
+  const proofed = form.querySelector<HTMLElement>('.proofed')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = box.value.trim();
+    if (!text) { box.focus(); return; }
+    proofed.replaceChildren();
+    let n = 0, at = 0;
+    for (const m of text.matchAll(rx)) {
+      const d = document.createElement('del');
+      d.textContent = m[0];
+      d.style.setProperty('--i', String(Math.min(n++, 12)));
+      proofed.append(text.slice(at, m.index), d);
+      at = m.index + m[0].length;
+    }
+    proofed.append(text.slice(at));
+    proofed.hidden = !n;
+    verdict.textContent = n
+      ? `${n} found. Each one is a sentence your reader has read somewhere else first.`
+      : 'None. Your writer knows what they\u2019re doing. Want a second read anyway?';
+    out.hidden = false;
+  });
+</script>
+<style>
+  .check{display:grid;gap:12px;justify-items:start}
+  label{font:400 clamp(26px,2.6vw,38px)/1 var(--didone)}
+  textarea{width:100%;background:transparent;border:1.5px solid var(--ink);padding:14px 16px;font:400 17px/1.5 var(--script);resize:vertical;border-radius:0}
+  .out{width:100%;border-top:4px solid var(--ink);padding-top:14px;margin-top:6px}
+  .verdict{font:400 clamp(24px,2.3vw,34px)/1.12 var(--didone);margin-bottom:12px}
+  .proofed{font:400 17px/1.7 var(--script);white-space:pre-wrap;max-height:15em;overflow:auto;margin-bottom:16px}
+  .proofed :global(del){text-decoration:none;color:transparent;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 50%/100% 92%;animation:strike .2s var(--stop) calc(var(--i)*70ms) backwards}
+  .proofed :global(del::selection){color:var(--paper)}
+  @keyframes strike{from{background-size:0 92%;color:var(--ink)}}
+</style>

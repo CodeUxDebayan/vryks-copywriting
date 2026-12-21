@@ -1,0 +1,33 @@
+{
+  "name": "vryks-copy",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/league-gothic": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/playfair": "^5.3.1",
+    "@fontsource-variable/roboto-serif": "^5.3.2",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/holtwood-one-sc": "^5.3.1",
+    "@fontsource/im-fell-double-pica-sc": "^5.3.1",
+    "@fontsource/manufacturing-consent": "^5.3.1",
+    "@fontsource/rye": "^5.3.1",
+    "@fontsource/ultra": "^5.3.1",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "typescript": "^6.0.3"
+  }
+}

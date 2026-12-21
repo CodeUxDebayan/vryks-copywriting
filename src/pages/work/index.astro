@@ -1,0 +1,40 @@
+---
+import Peel from '../../components/ed/Peel.astro';
+import '../../styles/inner.css';
+import Base from '../../layouts/Base.astro';
+import Folio from '../../components/Folio.astro';
+import Photo from '../../components/Photo.astro';
+import { openers, cases } from '../../data/site';
+const plural: Record<string, string> = { Carousel: 'Carousels', 'Reel script': 'Reel scripts', 'Brand teardown': 'Brand teardowns', Ad: 'Ads' };
+const formats = [...new Set(openers.map((o) => o.format))];
+---
+<Base title="Copywriting Samples and Case Studies | VRYKS Copy" fonts={['tabloid']}
+  description="Read VRYKS Copy's writing: opening lines, reel scripts and brand teardowns, plus case studies showing what happened after the words went live.">
+  <section class="stock s-beige j-hero"><div class="wrap">
+    <h1><span>Judge us</span> <span class="two">by the</span> <span class="three">first line.</span></h1>
+    <div class="j-pic"><Photo name="newsboy" eager sizes="50vw" pos="50% 30%" /></div>
+    <p>Your readers will. Here's our writing, and what happened after it went live.</p>
+  </div></section>
+
+  <section class="stock s-white sec stand"><div class="wrap">
+    <Folio page="E2" desk="The Newsstand" />
+    <div class="filter"><label for="fmt">Show me</label>
+      <select id="fmt"><option value="">all writing</option>{formats.map((f) => <option value={f}>{plural[f] ?? f}</option>)}</select></div>
+    <ul class="splashes">{openers.map((o, i) => <li class={`sp sp${(i % 5) + 1}`} data-format={o.format}><h2>{o.line}</h2><p>{o.format}</p></li>)}</ul>
+  </div></section>
+
+  <Peel />
+
+  <section class="stock s-beige sec files"><div class="wrap">
+    {cases.length > 0 && <ul class="cases">{cases.map((c) => <li><a href={`/work/${c.slug}`}><b>{c.keyNumber}</b><h2>{c.title}</h2><p>{c.result}</p><p>{c.brandType} · {c.market} · {c.wrote}</p></a></li>)}</ul>}
+    <p class="conf">Much of our client writing is <mark>ghostwritten</mark> or <mark>confidential.</mark> On the call, we'll show you what we can.</p>
+  </div></section>
+
+  <section class="stock s-butter clips"><div class="wrap">
+    <h2 aria-label="Your first line could be next."><span class="k1" aria-hidden="true">Your</span> <span class="k2" aria-hidden="true">first</span> <span class="k3" aria-hidden="true">line</span> <span class="k4" aria-hidden="true">could</span> <span class="k5" aria-hidden="true">be</span> <span class="k6" aria-hidden="true">next.</span></h2>
+    <a class="btn" href="/start">Book a Working Session</a></div></section>
+</Base>
+<script>
+  const sel = document.querySelector<HTMLSelectElement>('#fmt')!;
+  sel.addEventListener('change', () => document.querySelectorAll<HTMLElement>('.sp').forEach((s) => (s.hidden = !!sel.value && s.dataset.format !== sel.value)));
+</script>

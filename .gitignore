@@ -1,0 +1,8 @@
+node_modules
+dist
+.astro
+docs
+PLAN.md
+*.docx
+assets-src
+.claude

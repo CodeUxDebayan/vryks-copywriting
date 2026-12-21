@@ -1,0 +1,66 @@
+---
+/* Same facts, second draft: the beige line is a sticker. Peel it off to read the rewrite underneath. */
+import Folio from '../Folio.astro';
+const rows = [
+  { biz: 'A bakery', beige: 'We are passionate about delivering quality baked goods using only the finest ingredients.', draft: "The bread is out at six. By nine it's gone.", why: 'Told you when to come.' },
+  { biz: 'Accounting software', beige: 'Our powerful platform simplifies your financial workflow.', draft: 'Close the month on the 1st. Go home on the 1st.', why: 'Sold the evening, and left the software out.' },
+  { biz: 'A hotel in the hills', beige: 'Experience unforgettable luxury in the heart of nature.', draft: 'No signal. No clock. Breakfast ends when you do.', why: "Listed what's missing, because that's the point of going." },
+];
+---
+<section class="stock s-white sec peel" aria-labelledby="peel-h">
+  <div class="wrap">
+    <Folio page="E3" desk="The Second Draft" />
+    <div class="top">
+      <h2 id="peel-h">Same facts, <i>second draft.</i></h2>
+      <p>We made up these three businesses. You'll know the sentences. Peel the label off each one.</p>
+    </div>
+    <ol>
+      {rows.map((r) => (
+        <li>
+          <p class="biz">{r.biz}</p>
+          <div class="slot">
+            <p class="draft"><span class="sr">Second draft: </span>{r.draft}</p>
+            <div class="stk"><p><b>Beige</b> {r.beige}</p></div>
+            <i class="flap" aria-hidden="true"></i>
+          </div>
+          <div class="side">
+            <button type="button" class="go">Peel it off</button>
+            <p class="why"><b>What changed.</b> {r.why}</p>
+          </div>
+        </li>))}
+    </ol>
+    <a class="btn" href="/start">Send us yours</a>
+  </div>
+</section>
+<script>
+  import { peel } from '../../scripts/peel';
+  document.querySelectorAll<HTMLElement>('.peel li').forEach(peel);
+</script>
+<style>
+  .top{display:grid;grid-template-columns:7fr 4fr;gap:var(--gap);align-items:end;margin-bottom:clamp(24px,3vw,44px)}
+  h2{font:400 clamp(44px,6.8vw,108px)/.9 var(--didone);letter-spacing:-.03em}
+  .top p{font-size:clamp(17px,1.35vw,20px)}
+  ol{border-top:4px solid}
+  li{display:grid;grid-template-columns:2fr 7fr 3fr;gap:var(--gap);align-items:center;border-bottom:1px solid;padding:clamp(20px,2.4vw,34px) 0}
+  .biz{font:400 clamp(26px,2.4vw,38px)/1 var(--banner);text-transform:uppercase}
+  .slot{display:grid;gap:12px;position:relative}
+  .draft{font:400 clamp(30px,3.3vw,54px)/1 var(--didone);letter-spacing:-.02em;padding:clamp(18px,2vw,28px) 4px}
+  .stk{position:relative;background:#fff;border:2px solid var(--ink);padding:clamp(16px,1.8vw,24px) clamp(18px,2vw,28px);font:500 clamp(17px,1.4vw,21px)/1.3 var(--grotesk);user-select:none}
+  .stk b{display:block;font:700 12px/1 var(--grotesk);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+  .flap{display:none}
+  .side{display:grid;gap:12px;justify-items:start}
+  .go{border:1.5px solid;background:none;padding:10px 14px;font:600 15px/1 var(--grotesk)}
+  .why{font-size:16px;line-height:1.35}
+  .btn{margin-top:clamp(28px,3vw,44px)}
+  /* with script: the label sits over the rewrite and the reason waits */
+  :global(html.js) .slot{grid-template-areas:"a";touch-action:pan-y;cursor:grab}
+  :global(html.js) li.done .slot{touch-action:auto;cursor:auto}
+  :global(html.js) .slot>*{grid-area:a}
+  :global(html.js) .stk{cursor:grab;align-self:stretch;display:grid;align-content:center;z-index:1}
+  :global(html.js) .flap{display:block;position:absolute;z-index:2;pointer-events:none;background:linear-gradient(135deg,#bdb7aa,#fff 45%,#e6e2d8);filter:drop-shadow(-3px -3px 4px #0003)}
+  :global(html.js) .why{opacity:0;transition:opacity .2s}
+  :global(html.js) li.done .why{opacity:1}
+  li.done .stk{visibility:hidden}
+  li.done .go{display:none}
+  @media(max-width:860px){.top,li{grid-template-columns:1fr}}
+</style>

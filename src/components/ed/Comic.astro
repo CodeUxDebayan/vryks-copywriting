@@ -1,0 +1,51 @@
+---
+/* A comic page: public-domain panels, re-lettered. `panels` pairs each picture with its lettering. */
+import Photo from '../Photo.astro';
+interface Panel { photo: string; cap?: string; say?: string; say2?: string; sfx?: string; pos?: string; span?: number; at?: string; at2?: string; sfxTop?: boolean }
+interface Props { title: string; sub?: string; issue?: string; panels: Panel[]; next?: string; tone?: 'hero' | 'strip' }
+const { title, sub, issue, panels, next, tone = 'hero' } = Astro.props;
+---
+<div class:list={['comic', tone]}>
+  <header>
+    <p class="t">{title}</p>
+    {sub && <p class="s">{sub}</p>}
+    {issue && <p class="no">{issue}</p>}
+  </header>
+  <ol>
+    {panels.map((p) => (
+      <li style={`--span:${p.span ?? 1}`}>
+        <Photo name={p.photo} sizes="(max-width:760px) 100vw, 40vw" ink={false} pos={p.pos ?? '50% 40%'} />
+        {p.cap && <p class="cap">{p.cap}</p>}
+        {p.say && <p class={`say ${p.at ?? 'tl'}`}>{p.say}</p>}
+        {p.say2 && <p class={`say ${p.at2 ?? 'br'}`}>{p.say2}</p>}
+        {p.sfx && <p class:list={['sfx', p.sfxTop && 'top']} aria-label={p.sfx}>{p.sfx}</p>}
+      </li>))}
+  </ol>
+  {next && <p class="nx">{next}</p>}
+</div>
+<style>
+  .comic{background:#fff;border:3px solid var(--ink);padding:clamp(10px,1.2vw,16px);color:var(--ink)}
+  header{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+  .t{font:400 clamp(46px,7vw,112px)/.82 var(--comic-title);text-transform:uppercase;letter-spacing:.01em;color:var(--yellow);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--red)}
+  .s{font:400 clamp(20px,1.8vw,28px)/1 var(--comic);margin-bottom:.4em}
+  .no{margin-left:auto;border:2px solid;padding:6px 10px;font:400 18px/1 var(--comic);text-align:center;background:var(--yellow)}
+  .strip .t{color:var(--ink);-webkit-text-stroke:0;text-shadow:none;font-size:clamp(34px,4vw,56px)}
+  ol{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  li{grid-column:span calc(var(--span)*2);position:relative;border:3px solid;aspect-ratio:calc(4*var(--span))/3.3;overflow:hidden;background:var(--paper)}
+  .strip ol{grid-template-columns:repeat(3,1fr)}.strip li{grid-column:auto;aspect-ratio:1}
+  li :global(.ph){position:absolute;inset:0;height:100%}
+  .strip li :global(img){filter:grayscale(1) contrast(1.2)}
+  .cap{position:absolute;left:-1px;top:-1px;max-width:70%;background:var(--yellow);border:2px solid;border-width:0 2px 2px 0;padding:6px 10px 7px;font:400 clamp(15px,1.2vw,19px)/1.1 var(--comic)}
+  .say{position:absolute;background:#fff;border:2.5px solid;border-radius:50%/44%;padding:12px 18px 14px;max-width:62%;text-align:center;font:400 clamp(16px,1.35vw,22px)/1.05 var(--comic)}
+  .say::after{content:"";position:absolute;bottom:-17px;left:30%;width:20px;height:20px;background:#fff;border-right:2.5px solid;border-bottom:2.5px solid;transform:skewX(35deg) rotate(45deg) scale(.7,1.2)}
+  .tl{left:5%;top:8%}.tr{right:5%;top:8%}.bl{left:5%;bottom:8%}.br{right:5%;bottom:8%}
+  .cap~.tl{top:26%}
+  /* x: cover the panel's own lettering completely */
+  .tlx,.trx{top:1%;min-width:54%;min-height:40%;display:grid;place-items:center;border-radius:46%/50%}.tlx{left:1%}.trx{right:2%;min-width:40%}.ml{left:3%;top:36%}
+  .sfx.top{bottom:auto;top:4%}
+  .sfx{position:absolute;right:4%;bottom:6%;font:400 clamp(48px,6vw,96px)/.8 var(--comic-title);color:var(--red);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink);transform:rotate(-8deg)}
+  .nx{margin-top:12px;text-align:right;font:400 clamp(18px,1.6vw,24px)/1 var(--comic)}
+  /* Ben-Day dots in the gutters */
+  .hero{background:radial-gradient(circle,#f3b6b0 1.4px,#fff 1.6px) 0 0/9px 9px}
+  @media(max-width:760px){ol,.strip ol{grid-template-columns:1fr}li{grid-column:auto!important;aspect-ratio:4/3.3}.strip li{aspect-ratio:4/3.3}}
+</style>

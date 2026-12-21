@@ -1,0 +1,104 @@
+---
+import FiveSeconds from '../components/ed/FiveSeconds.astro';
+import Clearance from '../components/ed/Clearance.astro';
+import '../styles/what.css';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+const inc = (s: string) => s.split(' · ');
+---
+<Base title="Copywriting and Content Writing Services | VRYKS Copy" fonts={['didone', 'didone-i', 'text']}
+  description="Website copy, brand messaging, ad copy, scripts, social content, SEO and AEO articles, email, founder ghostwriting and sales copy by VRYKS Copy." stock="s-white">
+  <section class="stock s-white w-hero"><div class="wrap">
+    <h1><span>Copywriting asks for something.</span> <span class="r">Content writing earns the right to ask.</span></h1>
+    <p>We write both, and we know which one a page needs. Below is everything we write, and the job each piece has to do.</p>
+  </div></section>
+
+  <div class="pile">
+    <article class="stock s-beige fp fp-web"><div class="wrap">
+      <header><b>1</b><h2>Website and landing page copy</h2></header>
+      <h3>You have five seconds. We write for those five seconds, then the next five minutes.</h3>
+      <div class="row"><Photo name="hands-typewriter" sizes="50vw" />
+        <ul class="cols">{inc('Homepages · service and product pages · landing pages · about pages · case study pages · microcopy for buttons, forms and errors · page titles and meta descriptions').map((x) => <li>{x}</li>)}</ul>
+        <p class="job"><b>The job:</b> A clear promise above the fold, every objection answered, one obvious next click</p></div>
+    </div></article>
+
+    <article class="stock s-lilac fp fp-voice"><div class="wrap"><div class="cert">
+      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><path d={Array.from({ length: 48 }, (_, i) => { const a = (i / 48) * Math.PI * 2, r = i % 2 ? 98 : 88; return `${i ? 'L' : 'M'}${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`; }).join('') + 'Z'} /><circle cx="100" cy="100" r="76" /><text x="100" y="140">V</text></svg>
+      <h2><span>2</span> Brand voice and messaging</h2>
+      <h3>The words your brand owns, written down so everyone uses them.</h3>
+      <p>{"Positioning lines · taglines · manifestos · messaging architecture · tone-of-voice guides with do and don't examples · voice cards for each channel"}</p>
+      <p class="job"><b>The job:</b> Your brand sounds like itself in every room, whoever is writing</p>
+    </div></div></article>
+
+    <article class="stock s-butter fp fp-ads"><div class="wrap"><div class="vic">
+      <h2><span>3</span> Ad copy</h2>
+      <h3><span class="l1">One idea</span> <span class="l2">per ad.</span> <span class="l3">Rewritten for every placement.</span></h3>
+      <Photo name="engraving-ornament" class="orn" sizes="40vw" />
+      <ul>{inc('Meta and Instagram ads · Google search ads · LinkedIn ads · YouTube pre-roll · outdoor, print and radio · offer ads · A/B variants that test one thing at a time').map((x) => <li>{x}</li>)}</ul>
+      <p class="job"><b>The job:</b> Stop the scroll, earn the click, and match the page the click lands on</p>
+    </div></div></article>
+
+    <article class="stock s-black fp fp-script"><video muted loop playsinline preload="none" data-src="/video/typing.mp4" poster="/video/typing.jpg" aria-hidden="true" tabindex="-1"></video><div class="wrap">
+      <h2>4. Scripts</h2>
+      <h3>Written for the ear, the eye and the edit.</h3>
+      <ul>{inc('Reels and Shorts · ad films · brand films · explainers and product videos · voiceover · YouTube long-form').map((x) => <li>{x}</li>)}</ul>
+      <p class="job"><b>The job:</b> A hook in the first three seconds, the point before the swipe, and a script the editor can cut from</p>
+      <a class="btn" href="/scripts">See the Scripts page</a>
+    </div></article>
+
+    <article class="stock s-salmon fp fp-social"><div class="wrap">
+      <h3>Posts that get saved and sent, not just seen.</h3>
+      <Photo name="reader-peek" sizes="40vw" pos="50% 38%" />
+      <div class="txt"><h2>5. Social content</h2>
+        <p>Carousels · captions with search-friendly first lines · hooks · named content series · content calendars · alt text</p>
+        <p class="job"><b>The job:</b> Reach new people, and give them a reason to come back for the next one</p></div>
+    </div></article>
+
+    <article class="stock s-white fp fp-seo"><div class="wrap">
+      <h2>6. SEO and AEO content</h2>
+      <h3>Rank on Google. Get quoted by AI.</h3>
+      <ol>{inc('Articles and guides · service and location pages · content briefs · FAQ sections · glossary entries · rewrites of pages that have slipped').map((x) => <li>{x}</li>)}</ol>
+      <p class="job"><b>The job:</b> Be the clearest answer to the question your buyer is asking, wherever they ask it</p>
+    </div></article>
+
+    <article class="stock s-blue fp fp-mail"><div class="wrap"><div class="env">
+      <svg class="stamp" viewBox="0 0 220 130" aria-hidden="true"><circle cx="66" cy="65" r="54" /><circle cx="66" cy="65" r="40" /><path d="M122 35c16-9 28 9 46 0s28 9 46 0M122 55c16-9 28 9 46 0s28 9 46 0M122 75c16-9 28 9 46 0s28 9 46 0M122 95c16-9 28 9 46 0s28 9 46 0" /><text x="66" y="73">No. 7</text></svg>
+      <h2>Email and newsletters</h2>
+      <h3>One idea per email. The ask arrives once it's been earned.</h3>
+      <p>Welcome flows · nurture sequences · launch and offer emails · win-back emails · newsletters · subject lines and preview text</p>
+      <p class="job"><b>The job:</b> Get opened, get read, get the click</p>
+    </div></div></article>
+
+    <article class="stock s-mint fp fp-founder">
+      <Photo name="portrait-profile" sizes="50vw" /><div class="wrap"><div class="txt">
+      <h2>8. Founder ghostwriting</h2>
+      <h3>The founder's voice, on the days the founder has no time to write.</h3>
+      <p>LinkedIn posts · articles and opinion pieces · talks and keynotes · podcast talking points · bios in three lengths · profile rewrites</p>
+      <p class="job"><b>The job:</b> Sound exactly like you, on your best day</p></div>
+    </div></article>
+
+    <article class="stock s-beige fp fp-sales"><div class="wrap">
+      <h2>9. Sales copy</h2>
+      <h3>Words that carry a deal from the first email to the signature.</h3>
+      <ol>{inc('Pitch decks · credentials decks · proposals · cold email and LinkedIn sequences · one-pagers · case studies').map((x) => <li>{x}</li>)}</ol>
+      <p class="job"><b>The job:</b> Every slide headline makes the argument, and every email earns a reply</p>
+    </div></article>
+  </div>
+
+  <FiveSeconds />
+
+  <Clearance />
+
+  <section class="stock s-white end"><div class="wrap">
+    <h2>Not sure what you need written first?</h2>
+    <p>Send us your website. We'll tell you which page is costing you the most.</p>
+    <a class="btn" href="/start">Book a Working Session</a>
+  </div></section>
+</Base>
+<script>
+  // Sheets pile up: each page holds still while the next one lands on it. Tall pages scroll to their foot first.
+  const pages = [...document.querySelectorAll<HTMLElement>('.fp')];
+  const set = () => pages.forEach((p) => p.style.setProperty('--top', `${Math.min(52, innerHeight - p.offsetHeight)}px`));
+  new ResizeObserver(set).observe(document.body);
+  addEventListener('resize', set);
+</script>

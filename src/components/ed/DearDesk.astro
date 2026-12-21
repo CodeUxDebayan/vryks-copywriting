@@ -1,0 +1,33 @@
+---
+/* Dear Desk: an agony column whose letter-writers are punctuation, pages and parts of speech. */
+const letters = [
+  { h: 'They only call me when they\'re shouting.', b: "I'm an exclamation mark. I used to be asked out once or twice a year, for fires and births. Now it's every email. I'm exhausted, and nobody believes me any more.", s: 'Worn Out, Subject Line', r: 'Rest. Let the sentence do the shouting. Come back when something is actually on fire.' },
+  { h: 'Everyone visits. Nobody stays.', b: 'I\'m a homepage. I have a slideshow, a video, a pop-up and a chat window. What more can I offer?', s: 'Trying Everything', r: 'Less. Say one thing, then stop talking and let them answer.' },
+  { h: "I think I'm being used.", b: 'I\'m the word "solutions". People put me in when they can\'t remember what they sell.', s: 'Vague, B2B', r: "You are. We've printed your obituary. It's a kindness." },
+];
+---
+<section class="stock s-lilac sec desk" aria-labelledby="desk-h">
+  <div class="wrap">
+    <div class="head"><h2 id="desk-h">Dear Desk</h2><p>Punctuation, pages and parts of speech write in with their troubles.</p></div>
+    <ul>{letters.map((l, i) => (
+      <li style={`--r:${[-1.2, .8, -.5][i]}deg`}>
+        <h3>“{l.h}”</h3><p>{l.b}</p><p class="sig">— {l.s}</p>
+        <p class="rep"><b>The Desk replies:</b> {l.r}</p>
+      </li>))}
+    </ul>
+  </div>
+</section>
+<style>
+  .head{display:grid;grid-template-columns:auto 1fr;gap:var(--gap);align-items:end;border-bottom:1px solid;padding-bottom:14px;margin-bottom:clamp(24px,3vw,44px)}
+  h2{font:italic 400 clamp(60px,9vw,150px)/.85 var(--didone);letter-spacing:-.03em}
+  .head p{font-size:clamp(17px,1.35vw,20px);max-width:20em}
+  ul{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+  li{display:flex;flex-direction:column;gap:12px}
+  li>h3,li>p:not(.rep){background:#fffdf7;padding:0 20px;transform:rotate(var(--r))}
+  li>h3{padding-top:20px;font:italic 400 clamp(24px,2.2vw,34px)/1.05 var(--didone)}
+  li>p:not(.rep){font:400 17px/1.45 var(--text)}
+  .sig{padding-bottom:20px!important;font-style:italic;text-align:right}
+  .rep{border-top:4px solid;padding-top:12px;font-size:17px;line-height:1.4}
+  .rep b{font:700 14px/1 var(--grotesk);text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:6px}
+  @media(max-width:860px){ul,.head{grid-template-columns:1fr}}
+</style>

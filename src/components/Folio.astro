@@ -1,0 +1,5 @@
+---
+interface Props { page: number | string; desk: string }
+const { page, desk } = Astro.props;
+---
+<div class="folio"><span>Page {page}</span><b>{desk}</b><span data-today></span></div>

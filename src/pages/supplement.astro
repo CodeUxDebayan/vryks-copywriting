@@ -1,0 +1,263 @@
+---
+import '../styles/supp.css';
+import Base from '../layouts/Base.astro';
+import Folio from '../components/Folio.astro';
+import Photo from '../components/Photo.astro';
+import Comic from '../components/ed/Comic.astro';
+import { banned } from '../data/site';
+
+/* spray paint: each line gets a few drips, placed the same way on every build */
+let seed = 7;
+const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+const graffiti = ['What if', 'you just', 'said it?'].map((t) => ({ t, drips: Array.from({ length: 5 }, () => ({ x: 6 + rnd() * 86, h: 18 + rnd() * 90, w: 5 + rnd() * 6 })) }));
+
+const inside = [['Fiction', 'S2', 'story'], ['Corrections', 'S3', 'never'], ['Comics', 'S4', 'comics'], ['Stars', 'S5', 'stars'], ['Games', 'S6', 'machine'], ['Kitchen', 'S7', 'recipe'], ['Telegrams', 'S8', 'telegram'], ['Quote', 'S9', 'quote']];
+const signs = [
+  ['The Homepage', 'cut-clock', "A stranger arrives. You have five seconds. Don't spend them on your history."],
+  ['The About Page', 'cut-key', 'You\'ll be tempted to begin with "Founded in". Resist until paragraph two.'],
+  ['The Landing Page', 'cut-hand', 'Too many buttons cross your path. Choose one and be faithful.'],
+  ['The Pitch Deck', 'cut-crystal', 'Slide 14 is unlucky. So are 15 to 40.'],
+  ['The Newsletter', 'cut-scissors', "Someone wants to hear from you. They don't want to hear everything."],
+  ["The Founder's Bio", 'cut-magnifier', 'The third person is watching. Speak plainly and it will go away.'],
+  ['The Product Page', 'cut-bulb', 'An old question returns: "Does it come in blue?" Answer it higher up.'],
+  ['The 404', 'cut-stamp', 'You are more popular than you know.'],
+];
+const reels = [
+  ['Empowering', 'Unlocking', 'Reimagining', 'Elevating', 'Transforming', 'Streamlining'],
+  ['seamless', 'holistic', 'scalable', 'intuitive', 'next-level', 'data-driven'],
+  ['solutions', 'journeys', 'synergies', 'experiences', 'ecosystems', 'possibilities'],
+];
+---
+<Base title="The Supplement: Stories, Puzzles and Odd Facts About Words | VRYKS Copy" fonts={['nameplate', 'marker']} stock="s-beige"
+  description="A short story, misquoted quotes, horoscopes for homepages and a machine that writes bad headlines. The weekend section of VRYKS Copy.">
+
+  <!-- COVER: a beige front page, sprayed over -->
+  <section class="stock s-beige cover">
+    <div class="wrap">
+      <div class="c-mast">
+        <p class="ear">The parts of the paper<br />you read first.</p>
+        <h1>The Supplement</h1>
+        <p class="ear r">Weekend edition<br />Free with every page</p>
+      </div>
+      <p class="c-line"><span>Vol. I · No. 1</span><span data-today></span><span>VRYKS Copy</span></p>
+      <div class="c-grid" aria-label="A front page of beige headlines">
+        <div class="c-col">
+          <article><h2>Industry Leader Reimagines the Future of Tomorrow</h2><h3>Stakeholders brace for more synergy</h3>
+            <p>In a move observers called bold, the company said it would keep delivering value across the ecosystem. It did not say what the value was. Analysts said the news was in line with expectations, because there were none.</p></article>
+          <article><h2>Seamless Solutions Unlock New Possibilities</h2><h3>Company calls it "a new era"</h3>
+            <p>The new platform is designed to empower users on their journey. A spokesperson confirmed it was cutting-edge and declined to say which edge.</p></article>
+        </div>
+        <div class="c-pic"><Photo name="newsroom" eager sizes="(max-width:860px) 100vw, 50vw" pos="50% 40%" /></div>
+        <div class="c-col">
+          <article><h2>Brand Announces Passion for Quality</h2><h3>Customers unable to tell</h3>
+            <p>The brand said it was committed to excellence, as it has said every year on its About page. Competitors responded by saying the same thing.</p></article>
+          <article><h2>Experts Say Next Level Is Next</h2>
+            <p>Reports suggest the brand will soon be taken to the next level. The current level could not be reached for comment.</p></article>
+          <nav class="inside" aria-label="Inside today"><h2>Inside today</h2>
+            <ul>{inside.map(([n, p, id]) => <li><a href={`#${id}`}><span>{n}</span><span>{p}</span></a></li>)}</ul></nav>
+        </div>
+        <article class="c-sport"><h2>Sport</h2><p><b>Adjectives 0, Verb 1.</b> A single verb came off the bench late on and settled it. The adjectives had most of the ball and did nothing with it.</p></article>
+      </div>
+      <p class="spray" aria-label="Sprayed across the page: What if you just said it?">
+        {graffiti.map((g) => <span class="g" aria-hidden="true">{g.t}{g.drips.map((d) => <i style={`left:${d.x.toFixed(1)}%;--h:${d.h.toFixed(0)}px;width:${d.w.toFixed(1)}px`}></i>)}</span>)}
+      </p>
+    </div>
+  </section>
+
+  <!-- S2 FICTION -->
+  <section class="stock s-white sec story" id="story">
+    <div class="wrap">
+      <Folio page="S2" desk="Fiction" />
+      <h2>Priced by the letter</h2>
+      <p class="by">A short story. Two minutes.</p>
+      <div class="body">
+        <p class="drop">The painter charged ten rupees a letter. Punctuation was free, because he liked it.</p>
+        <p>"World famous premium quality tea," said Bimal, who had owned the stall for nine days.</p>
+        <p>The painter counted under his breath. "Twenty-eight letters. Two hundred and eighty."</p>
+        <p>Bimal had a hundred and fifty.</p>
+        <p>"Famous where?" asked the painter.</p>
+        <p>Bimal looked up the lane, then down it. "Take out world famous."</p>
+        <p>"And premium?"</p>
+        <p>"It's what they put on things."</p>
+        <p>"Which things?"</p>
+        <p>Bimal thought. "All of them."</p>
+        <p>"Then it's already up there," said the painter, and nodded at the street.</p>
+        <p>Bimal tried again. "Best tea in the city."</p>
+        <p>"Sixteen letters. You're ten rupees short, and I'd let you off. But the stall at the corner says the same. So does the one by the station."</p>
+        <p>"How do you know?"</p>
+        <p>"I painted them."</p>
+        <p>It had begun to rain, the kind that arrives all at once. A woman ran in under the tarpaulin with a file held over her head. Two students followed, sharing one umbrella badly. They looked at the sky. They looked at the bench. After a while, they looked at the kettle.</p>
+        <p>"What did they come in for?" said the painter, quietly.</p>
+        <p>"The tea," said Bimal. Then he watched them a little longer. "No. The rain."</p>
+        <p>The painter opened the black tin.</p>
+        <p>He worked for an hour and wouldn't be spoken to. Bimal made eleven cups and paid before he'd read it, which he felt at once had been a mistake. Then he went out into the wet to look.</p>
+      </div>
+      <p class="board" role="img" aria-label="The sign reads: STILL RAINING? SIT."><span>Still raining?</span> <span>Sit.</span></p>
+      <div class="body after">
+        <p>He counted it twice. Fifteen letters.</p>
+        <p>"It doesn't say tea," he said.</p>
+        <p>"They'll smell the tea."</p>
+        <p>A man with a briefcase had stopped in the road. He read the sign. He looked up, as if to check. Then he came in and sat down.</p>
+        <p>"And when the rain stops?" said Bimal.</p>
+        <p>The painter was cleaning his brush.</p>
+        <p class="last">"Come and see me in October," he said. "THIRSTY is only seven."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 CORRECTIONS -->
+  <section class="stock s-beige sec never" id="never">
+    <div class="wrap">
+      <Folio page="S3" desk="Corrections" />
+      <div class="n-head"><h2>They never said that</h2><p>Half the quotes on the internet belong to somebody else. We check before we print.</p></div>
+      <ol>
+        <li><blockquote>"For sale: baby shoes, never worn."</blockquote><p class="who">Credited to: <s>Ernest Hemingway</s></p><p>Researchers have found no solid evidence he wrote it. Classified adverts very like it were running in the early 1900s, when he was a child.</p></li>
+        <li><blockquote>"If I had more time, I would have written a shorter letter."</blockquote><p class="who">Credited to: <s>Mark Twain</s></p><p>Blaise Pascal got there first, in French, in the 1650s.</p></li>
+        <li><blockquote>"Half the money I spend on advertising is wasted; the trouble is, I don't know which half."</blockquote><p class="who">Credited to: John Wanamaker, <s>or Lord Leverhulme, or several others</s></p><p>Wanamaker is the best guess. Nobody has found proof that he said it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- S4 COMICS -->
+  <section class="stock s-white sec comics" id="comics">
+    <div class="wrap">
+      <Folio page="S4" desk="The Funnies" />
+      <Comic tone="strip" title="The Brief" sub="by the Desk" panels={[
+        { photo: 'strip-1', say: 'Can you make it pop?', at: 'tlx', say2: 'Pop?', at2: 'trx', pos: '50% 0%' },
+        { photo: 'strip-2', say: 'What do you want people to do?', at: 'tlx', say2: '…Buy it?', at2: 'trx', pos: '50% 0%' },
+        { photo: 'strip-3', say: "Then let's say that.", at: 'tlx', say2: 'It fits on one card!', at2: 'trx', pos: '50% 0%' },
+      ]} />
+    </div>
+  </section>
+
+  <!-- S5 STARS -->
+  <section class="stock s-lilac sec stars" id="stars">
+    <div class="wrap">
+      <Folio page="S5" desk="The Stars" />
+      <h2>Your page, <i>in the stars</i></h2>
+      <ul>{signs.map(([n, c, t], i) => <li style={`--c:var(${['--red', '--yellow', '--cyan', '--white'][i % 4]});--r:${[-4, 3, -2, 5, -3, 2, -5, 4][i]}deg`}><Photo name={c} class="cut" sizes="160px" ink={false} pos="50% 50%" /><h3>{n}</h3><p>{t}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <!-- S6 GAMES -->
+  <section class="stock s-black sec machine" id="machine">
+    <div class="wrap">
+      <Folio page="S6" desk="Games" />
+      <div class="m-grid">
+        <div><h2>The Beige-o-Matic</h2><p class="m-sub">A headline for any company. That's the problem.</p></div>
+        <div class="slot-m">
+          <div class="reels" aria-hidden="true">{reels.map((r) => <span class="reel">{r[0]}</span>)}</div>
+          <p class="out" aria-live="polite"><span class="sr">Your headline: </span><span data-out>{reels.map((r) => r[0]).join(' ')}.</span></p>
+          <button type="button" class="lever">Pull the lever</button>
+          <p class="note">Ready to print. Nobody will notice.</p>
+          <p class="enough" hidden>Had enough? We write the other kind. <a class="btn" href="/start">Book a Working Session</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 KITCHEN -->
+  <section class="stock s-butter sec recipe" id="recipe">
+    <div class="wrap">
+      <Folio page="S7" desk="Kitchen" />
+      <div class="card">
+        <h2>Headline, reduced</h2>
+        <p class="serves">Serves one reader. Takes longer than you'd think.</p>
+        <p class="need"><b>You need:</b> one true thing, forty words, a pencil.</p>
+        <ol>
+          <li>Put all forty words in a wide pan. Don't worry how it looks.</li>
+          <li>Skim off the adjectives as they rise.</li>
+          <li>Simmer until you can say it in one breath.</li>
+          <li>Taste it aloud. If it needs explaining, put it back.</li>
+          <li>Take out one more word than feels safe.</li>
+          <li>Serve at once, on its own. No garnish.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8 TELEGRAMS -->
+  <section class="stock s-mint sec wire" id="telegram">
+    <div class="wrap">
+      <Folio page="S8" desk="Telegrams" />
+      <div class="w-grid">
+        <div><h2>Say what you sell in ten words</h2>
+          <p>Telegrams were priced by the word, so people chose their words. The telegraph in India began at Calcutta in 1850. Try yours.</p></div>
+        <form class="form" data-banned={JSON.stringify(banned)}>
+          <p class="f-top"><span>Telegram</span><span>Inland · Ordinary</span></p>
+          <label for="tg">Your message</label>
+          <textarea id="tg" rows="3" maxlength="400" placeholder="Type it here. Nothing is sent or saved."></textarea>
+          <p class="strip" aria-hidden="true"></p>
+          <p class="verdict" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9 THE QUOTE -->
+  <section class="stock s-beige sec quote" id="quote">
+    <div class="wrap">
+      <div class="poster">
+        <div class="q-mast"><p class="box">Breaking<br />nothing</p><p class="q-name">✱ The Last Word ✱</p><p class="box">Special<br />edition</p></div>
+        <p class="q-line"><span>Vol. I, No. 35</span><span>Special edition</span><span data-today></span></p>
+        <div class="q-pic"><Photo name="sea" sizes="(max-width:860px) 100vw, 70vw" pos="50% 50%" /></div>
+        <h2><span class="big">Keep cutting</span> <span class="tag">One more word than feels safe</span></h2>
+        <div class="q-boxes">
+          <i aria-hidden="true">✱</i>
+          <p class="wide">Every word you cut is one they don't skip.</p>
+          <p>Say it in one breath.</p><p>Then stop.</p>
+          <i aria-hidden="true">✱</i>
+        </div>
+        <p class="q-tick" aria-hidden="true"><span>Keep cutting</span><i>✱</i><span>Keep cutting</span><i>✱</i><span>Keep cutting</span></p>
+        <p class="q-sig">The Desk · VRYKS Copy</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AN ADVERT WITH NOTHING IN IT -->
+  <section class="stock s-white blank">
+    <p>You looked here because there was nothing else to look at. Good headlines work the same way.<b>VRYKS Copy</b></p>
+  </section>
+</Base>
+
+<script>
+  import { verdict } from '../scripts/telegram';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* spray the cover once it's on screen */
+  const cover = document.querySelector('.cover .spray')!;
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { cover.classList.add('on'); o.disconnect(); } }, { threshold: .3 }).observe(cover);
+
+  /* Beige-o-Matic: three reels stop dead, one after another */
+  const words = [
+    ['Empowering', 'Unlocking', 'Reimagining', 'Elevating', 'Transforming', 'Streamlining'],
+    ['seamless', 'holistic', 'scalable', 'intuitive', 'next-level', 'data-driven'],
+    ['solutions', 'journeys', 'synergies', 'experiences', 'ecosystems', 'possibilities'],
+  ];
+  const reelEls = [...document.querySelectorAll<HTMLElement>('.reel')];
+  const out = document.querySelector<HTMLElement>('[data-out]')!;
+  const lever = document.querySelector<HTMLButtonElement>('.lever')!;
+  let pulls = 0;
+  lever.addEventListener('click', () => {
+    lever.disabled = true;
+    const pick = words.map((w) => w[Math.floor(Math.random() * w.length)]);
+    const done = () => { out.textContent = pick.join(' ') + '.'; lever.disabled = false; if (++pulls >= 3) document.querySelector<HTMLElement>('.enough')!.hidden = false; };
+    if (calm) { reelEls.forEach((r, i) => (r.textContent = pick[i])); done(); return; }
+    reelEls.forEach((r, i) => {
+      const spin = setInterval(() => (r.textContent = words[i][Math.floor(Math.random() * words[i].length)]), 60);
+      setTimeout(() => { clearInterval(spin); r.textContent = pick[i]; if (i === 2) done(); }, 420 + i * 300);
+    });
+  });
+
+  /* telegram desk */
+  const form = document.querySelector<HTMLFormElement>('.wire form')!;
+  const ban: string[] = JSON.parse(form.dataset.banned!);
+  const ta = form.querySelector('textarea')!;
+  const strip = form.querySelector('.strip')!, v = form.querySelector('.verdict')!;
+  form.addEventListener('submit', (e) => e.preventDefault());
+  ta.addEventListener('input', () => {
+    const r = verdict(ta.value, ban);
+    strip.textContent = r.words.map((w) => w.toUpperCase()).join(' ') + (r.words.length ? ' STOP' : '');
+    v.textContent = r.text;
+  });
+</script>

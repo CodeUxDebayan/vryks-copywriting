@@ -1,0 +1,74 @@
+---
+import Listings from '../components/ed/Listings.astro';
+import ReadAloud from '../components/ed/ReadAloud.astro';
+import '../styles/inner.css';
+import Base from '../layouts/Base.astro';
+import Folio from '../components/Folio.astro';
+import Photo from '../components/Photo.astro';
+const kinds = [
+  ['Reels and Shorts', '30 to 60 seconds, built in beats. The hook lands in three seconds. The point lands before anyone swipes.'],
+  ['Ad films', '15, 30 and 60-second cuts from one idea, with a shot list the director can work from.'],
+  ['Brand films', 'What you stand for, written to be read aloud over film and to hold up on the tenth viewing.'],
+  ['Explainers and product videos', 'One idea at a time, in the order a first-time viewer needs it.'],
+  ['Voiceover and radio', 'Written for breath, not for the page. Short lines. Room to land.'],
+  ['YouTube long-form', 'Scripts, titles and thumbnail text, built so viewers stay past the first minute.'],
+];
+const rules = [
+  ['Hook in three seconds.', 'Context in the first second, the pull by the second, the turn by the third.'],
+  ['Every line earns the next.', 'If a beat can go without the story breaking, it goes.'],
+  ["The voiceover adds what the picture can't.", "It never describes what's already on screen."],
+  ['Every fact checked.', 'Sources live in the notes, never in the script, so the script stays clean and true.'],
+  ['Famous lines verified.', 'When a film line or a quote makes a script stronger, we confirm the speaker, the source and the exact words before it goes in.'],
+];
+---
+<Base title="Scriptwriting for Reels, Ads and Brand Films | VRYKS Copy" fonts={['grotesk']} stock="s-black"
+  description="Scripts for reels, YouTube, ad films, brand films, explainers and voiceover, with timing, on-screen text and visual notes your editor can cut from.">
+  <section class="stock s-black slats">
+    <div class="film" aria-hidden="true"><video muted loop playsinline preload="none" data-src="/video/typing-silhouette.mp4" poster="/video/typing-silhouette.jpg" tabindex="-1"></video></div>
+    <h1>Three seconds <span>to stop them.</span> <span>Thirty to sell them.</span></h1>
+    <div class="slat-txt">
+      <p>Reels, ad films, brand films, explainers and voiceover. Every script arrives with timing, on-screen text and visual notes, so the director and the editor start from the same page.</p>
+      <a class="btn" href="/start">Brief us on a script</a>
+    </div>
+  </section>
+
+  <section class="stock s-beige sec sample"><div class="wrap">
+    <h2>What a VRYKS script looks like.</h2>
+    <p>A real excerpt from one of our own reel scripts.</p>
+    <div class="leaf">
+      <table>
+        <thead><tr><th scope="col">Time</th><th scope="col">Voiceover</th><th scope="col">On screen</th><th scope="col">Visual</th></tr></thead>
+        <tbody>
+          <tr><td data-h="Time">0–6s</td><td data-h="Voiceover">Maybelline just added two full stops to one of the most famous lines in advertising.</td><td data-h="On screen">Maybelline added two full stops.</td><td data-h="Visual">Kinetic type: the old line slides in, two full stops drop onto it like weights</td></tr>
+          <tr><td data-h="Time">6–12s</td><td data-h="Voiceover">For 35 years it was: Maybe she's born with it. Maybe it's Maybelline.</td><td data-h="On screen">35 years</td><td data-h="Visual">A two-second archive clip, the line retyped over it</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div></section>
+
+  <Listings />
+
+  <section class="stock s-butter sec bill"><div class="wrap">
+    <Folio page="C2" desk="Now Showing" />
+    <h2>What we script</h2>
+    <dl>{kinds.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+  </div></section>
+
+  <section class="stock s-black sec leader"><div class="wrap">
+    <h2>How we write for video</h2>
+    <div class="reel" data-track="enter">
+      <h3>{rules[0][0]}</h3>
+      <ol>{['Context in the first second,', 'the pull by the second,', 'the turn by the third.'].map((t, i) => <li style={`--i:${i}`}><b aria-hidden="true">{i + 1}</b><p>{t}</p></li>)}</ol>
+    </div>
+    <dl>{rules.slice(1).map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+  </div></section>
+
+  <ReadAloud />
+
+  <section class="stock s-salmon shot"><div class="wrap">
+    <div class="shot-pic"><Photo name="camera-hand" sizes="(max-width:860px) 100vw, 50vw" /></div>
+    <div><h2>Need it shot too?</h2>
+      <p>VRYKS is a creative and media studio. The same studio that writes your script can direct, shoot and edit it. Concept to final cut, under one roof.</p>
+      <a class="btn" href="/start">Book a Working Session</a></div>
+  </div></section>
+</Base>

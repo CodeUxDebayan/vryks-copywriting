@@ -1,0 +1,60 @@
+---
+/* One pencil, three strategies: a proof sheet, one print per strategy, the pick ringed. */
+import Folio from '../Folio.astro';
+const ways = [
+  { k: 'One that confronts', h: 'Nobody has ever been locked out of a pencil.', p: 'No charger. No update. No sign-in. Write the idea down before your phone has finished asking who you are.', ink: 'ink' },
+  { k: 'One that makes you curious', h: 'It was made expecting you to get it wrong.', p: "Look at the other end. Before you'd written a word, somebody decided you'd make a mistake, and put the fix within reach of your thumb.", ink: 'red', pick: true },
+  { k: 'One that teaches', h: 'Why a pencil has six sides.', p: 'A round one rolls off the desk. A six-sided one stays where you put it down.', ink: 'cyan' },
+];
+---
+<section class="stock s-white sec pen" aria-labelledby="pen-h">
+  <div class="wrap">
+    <Folio page="A7, cont." desk="The Proof Sheet" />
+    <div class="top">
+      <h2 id="pen-h">One pencil. <i>Three strategies.</i></h2>
+      <p>We promise three strategies on every brief. Here's what that means, using a pencil.</p>
+    </div>
+    <ol class="sheet">
+      {ways.map((w, i) => (
+        <li class:list={[w.ink, w.pick && 'pick']} data-print="land" style={`--i:${i}`}>
+          <div class="print"><svg class="pencil" viewBox="0 0 400 300" aria-hidden="true"><g transform="translate(34 0) rotate(-24 200 150)">
+            <path d="M40 132h230v36H40z" fill="#3a3a3a"/><path d="M40 132h230v9H40z" fill="#8a8a8a"/><path d="M40 159h230v9H40z" fill="#1a1a1a"/>
+            <path d="M270 132l64 18-64 18z" fill="#d9d9d9"/><path d="M270 132l64 18-64 18z" fill="none" stroke="#111" stroke-width="2"/><path d="M314 144l20 6-20 6z" fill="#111"/>
+            <path d="M8 130h32v40H8z" fill="#b0b0b0"/><path d="M14 130v40M22 130v40M30 130v40" stroke="#555" stroke-width="2"/>
+            <path d="M-34 132h42v36h-42a8 8 0 0 1-8-8v-20a8 8 0 0 1 8-8z" fill="#6e6e6e"/><path d="M40 132h230v36H40z" fill="none" stroke="#111" stroke-width="2"/></g></svg></div>
+          <p class="k">{w.k}{w.pick && <b> · Our pick</b>}</p>
+          <h3>{w.h}</h3>
+          <p>{w.p}</p>
+          {w.pick && <svg class="ring" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M40 14C-8 40-8 320 8 382c84 24 210 18 268-8 22-70 24-300-10-352C220-2 90 0 20 30" /></svg>}
+        </li>))}
+    </ol>
+    <div class="why">
+      <h3>Which we'd pick, and why</h3>
+      <p>The second. The first picks a fight with a phone, and we're not selling phones. The third is useful, but it can wait for paragraph two. The second makes you look again at something you've owned all your life.</p>
+      <a class="btn" href="/start">Give us something harder</a>
+    </div>
+  </div>
+</section>
+<style>
+  .top{display:grid;grid-template-columns:7fr 4fr;gap:var(--gap);align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+  h2{font:400 clamp(44px,6.8vw,108px)/.9 var(--didone);letter-spacing:-.03em}
+  .top p{font-size:clamp(17px,1.35vw,20px)}
+  .sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);border-top:4px solid;padding-top:var(--gap)}
+  li{position:relative;display:flex;flex-direction:column;gap:12px}
+  .print{position:relative;aspect-ratio:4/3;background:#fff;mix-blend-mode:multiply;overflow:hidden;border:1px solid}
+  .pencil{width:100%;height:100%;padding:8%}
+  /* duotone: the photo's black becomes the ink colour */
+  .print::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+  .red .print::after{background:var(--red)}.cyan .print::after{background:var(--cyan)}
+  .red .print{transform:rotate(.6deg)}.cyan .print{transform:rotate(-.5deg)}
+  .k{font:600 14px/1.2 var(--grotesk);text-transform:uppercase;letter-spacing:.1em}
+  .k b{font-weight:700}
+  h3{font:italic 400 clamp(26px,2.4vw,36px)/1.05 var(--didone)}
+  .ring{position:absolute;top:-16px;left:-26px;width:calc(100% + 52px);height:calc(100% + 34px);overflow:visible;fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;pointer-events:none}
+  :global(html.js) li.pick.in{clip-path:none;isolation:isolate}
+  .why{display:grid;grid-template-columns:3fr 6fr 3fr;gap:var(--gap);align-items:start;border-top:1px solid;margin-top:clamp(36px,4vw,60px);padding-top:16px}
+  .why h3{font:400 clamp(28px,2.6vw,40px)/1 var(--banner);text-transform:uppercase;font-style:normal}
+  .why p{font-size:clamp(17px,1.35vw,20px)}
+  .why .btn{justify-self:end}
+  @media(max-width:860px){.top,.sheet,.why{grid-template-columns:1fr}.why .btn{justify-self:start}}
+</style>

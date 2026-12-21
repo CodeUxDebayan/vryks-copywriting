@@ -1,0 +1,17 @@
+---
+/** A sub-editor's pencil mark over words that stay readable. */
+interface Props { kind: 'ring' | 'strike' | 'under' }
+const { kind } = Astro.props;
+const d = {
+  ring: 'M22 8C-4 18-2 84 24 94c60 10 240 8 266-4 18-14 14-70-6-82C240-2 80-2 12 16',
+  strike: 'M2 58C60 50 190 62 298 48',
+  under: 'M2 92c60-8 190 4 296-6M8 100c80-6 180 2 270-3',
+}[kind];
+---
+<span class={`mk ${kind}`}><slot /><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d={d} pathLength="1" vector-effect="non-scaling-stroke" /></svg></span>
+<style>
+  .mk{position:relative;display:inline-block}
+  svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+  .ring{margin-inline:.3em}
+  .ring svg{inset:-.12em -.4em -.16em;width:calc(100% + .8em);height:calc(100% + .28em)}
+</style>

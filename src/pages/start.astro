@@ -1,0 +1,68 @@
+---
+import '../styles/inner.css';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../data/site';
+const needs = ['Website', 'Ads', 'Scripts', 'Social', 'SEO content', 'Email', 'Founder posts', 'Sales copy', 'Brand voice', 'Not sure yet'];
+const okAudit = `Got it. We'll read what you sent and reply${site.responseTime ? ` within ${site.responseTime}` : ''}.`;
+const ok = `Got it. We'll read what you sent and reply${site.responseTime ? ` within ${site.responseTime}` : ''} with times for your session.`;
+---
+<Base title="Book a Working Session | VRYKS Copy" fonts={['grotesk', 'script']} stock="s-mint"
+  description="Book 45 minutes with a VRYKS director. Send the page, script or bio you're least happy with, and we'll tell you what we'd change first.">
+  <section class="stock s-mint s-hero"><div class="wrap">
+    <h1>Send us the page you're least proud of.</h1>
+    <p>Or the script, the ad, the bio. Then book 45 minutes with a VRYKS director. We'll arrive having read it, and your competitors, and tell you what we'd change first.</p>
+  </div></section>
+  <section class="stock s-mint wire"><div class="wrap">
+    <form id="form" class="slip" method="post" action={site.formEndpoint ?? undefined} data-ok={ok} data-ok-audit={okAudit} data-mail={site.contactEmail ?? undefined} novalidate>
+      <h2>Tell us what needs writing.</h2>
+      <div class="f"><label for="n">Your name</label><input id="n" name="name" autocomplete="name" /></div>
+      <div class="f"><label for="e">Work email</label><input id="e" name="email" type="email" autocomplete="email" required aria-describedby="eh ee" /><p id="eh">We'll send the invite here.</p><p id="ee" class="err" hidden>We need a work email to send the invite.</p></div>
+      <div class="f"><label for="b">Brand name and website</label><input id="b" name="brand" autocomplete="organization" /></div>
+      <fieldset class="f"><legend>What needs writing?</legend>{needs.map((x) => <label class="tick"><input type="checkbox" name="needs" value={x} /><span>{x}</span></label>)}</fieldset>
+      <div class="f"><label for="l">Link to the piece you're least happy with</label><input id="l" name="link" inputmode="url" aria-describedby="lh le" /><p id="lh">Optional, but it helps us prepare</p><p id="le" class="err" hidden>That link didn't open for us. Check it, or paste the text instead.</p></div>
+      {site.budgetBands.length > 0 && <div class="f"><label for="m">Project or monthly budget</label><select id="m" name="budget">{[...site.budgetBands, 'Prefer to discuss'].map((x) => <option>{x}</option>)}</select></div>}
+      <div class="f"><label for="x">Anything else we should know?</label><textarea id="x" name="notes" rows="4"></textarea></div>
+      <label class="tick audit"><input type="checkbox" name="audit" value="yes" /><span>Send me the free Brand Audit</span></label>
+      <button class="btn" data-send>Request my session</button>
+      <p class="done" role="status" tabindex="-1"></p>
+    </form>
+    <ol class="when">
+      <li><h2>Before the call</h2><p>We read your brand, your competitors and what you've already published.</p></li>
+      <li><h2>On the call</h2><p>We talk about who you're writing for and what you need them to do. If we're not the right fit, we'll say so.</p></li>
+      <li><h2>After the call</h2><p>If it's a fit, you get a written scope and price. No surprises.</p></li>
+    </ol>
+  </div></section>
+  <section class="stock s-white watch" id="audit"><div class="wrap">
+    <Photo name="stilllife" sizes="(max-width:860px) 100vw, 42vw" />
+    <div><h2>Not ready for a call?</h2>
+    <p>Get the free Brand Audit. Along with your brand and everywhere it shows up online, we'll read your words and send you, in writing, the lines we'd change first. No obligation.</p>
+    <a class="btn" href="#form" data-audit>Get the free Brand Audit</a></div>
+  </div></section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#form')!;
+  const f = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const done = form.querySelector<HTMLElement>('.done')!;
+  document.querySelector('[data-audit]')!.addEventListener('click', () => { f('audit').checked = audit = true; label(); f('email').focus({ preventScroll: true }); });
+  // Someone who came for the audit shouldn't be asked to request a session.
+  let audit = false;
+  const label = () => { form.querySelector('[data-send]')!.textContent = audit ? 'Get the free Brand Audit' : 'Request my session'; };
+  f('audit').addEventListener('change', () => { if (!f('audit').checked) { audit = false; label(); } });
+  if (location.hash === '#audit') { f('audit').checked = audit = true; label(); }
+  const bad = (el: HTMLInputElement, id: string, no: boolean) => { document.getElementById(id)!.hidden = !no; el.setAttribute('aria-invalid', String(no)); return no; };
+  // The field accepts pasted text as well, so only something shaped like a link is judged as one.
+  const brokenLink = (v: string) => { if (!v || /\s/.test(v)) return false; try { return !new URL(/^https?:/i.test(v) ? v : `https://${v}`).hostname.includes('.'); } catch { return true; } };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const a = bad(f('email'), 'ee', !f('email').value.trim() || !f('email').validity.valid), b = bad(f('link'), 'le', brokenLink(f('link').value.trim()));
+    if (a || b) { (a ? f('email') : f('link')).focus(); return; }
+    const to = form.getAttribute('action');
+    let ok = false;
+    if (to) ok = await fetch(to, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }).then((r) => r.ok, () => false);
+    const mail = form.dataset.mail;
+    done.textContent = ok ? (audit ? form.dataset.okAudit! : form.dataset.ok!).replace(/'/g, '\u2019') : `That didn\u2019t send. Nothing has reached us yet, so please ${mail ? `email ${mail}` : 'try again'}.`;
+    if (ok) { form.reset(); audit = false; label(); }
+    done.focus();
+  });
+</script>

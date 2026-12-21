@@ -1,0 +1,51 @@
+---
+import Mistakes from '../components/ed/Mistakes.astro';
+import '../styles/inner.css';
+import Base from '../layouts/Base.astro';
+import Folio from '../components/Folio.astro';
+import Photo from '../components/Photo.astro';
+import Mark from '../components/Mark.astro';
+import Puzzle from '../components/Puzzle.astro';
+import { wontDo } from '../data/site';
+const checks = ['Every fact sourced, every quote verified', 'None of the 34 banned words', 'The hook works in the first line, or the first three seconds', 'One clear ask, matched to where the reader is', 'Reads aloud without a stumble', 'Written in your voice, not ours'];
+---
+<Base title="How We Write: Research, Voice and QA | VRYKS Copy" fonts={['didone', 'didone-i']} stock="s-white"
+  description="How VRYKS Copy writes: research before drafting, a 1,819-hook library, your voice card, three strategies per brief and 35 checks before you see a word.">
+  <section class="stock s-white h-hero"><div class="wrap">
+    <h1>Good copy is mostly decided <i>before</i> anyone writes it.</h1>
+    <div class="h-low">
+      <Photo name="pen-paper" eager sizes="(max-width:860px) 100vw, 60vw" />
+      <p>The research, the structure, the voice. Get those right and the first draft is usually close.</p>
+    </div>
+  </div></section>
+
+  <section class="stock s-white sec galley"><div class="wrap">
+    <Folio page="D2" desk="The Copy Desk" />
+    <i class="reg r1" aria-hidden="true"></i><i class="reg r2" aria-hidden="true"></i>
+    <ol>
+      <li><b aria-hidden="true">1</b><h2>Brief</h2><p>One message from us, <Mark kind="under">asking only</Mark> what we can't find out ourselves. The reader, the action, the deadline, the channel.</p></li>
+      <li><b aria-hidden="true">2</b><h2>Research</h2><p>We look for <Mark kind="ring">the one true thing</Mark> about your product that a customer would care about, and the words your buyers already use. Every fact, figure and quote is checked against a source before it reaches a draft.</p></li>
+      <li><b aria-hidden="true">3</b><h2>Structure and hooks</h2><p><Mark kind="under">The argument comes first,</Mark> then the sentences. Openers are tested against our library of 1,819 hooks, each with the views it earned, so we know which shapes stop people and which get skipped.</p></li>
+      <li><b aria-hidden="true">4</b><h2>Voice</h2><p>Before writing for a new brand, we build a voice card with you: three words you are, three you're not, the words you own, <Mark kind="strike">the words you'd never use,</Mark> how formal, how funny.</p></li>
+      <li><b aria-hidden="true">5</b><h2>Draft</h2><p>Three versions, <Mark kind="ring">each a different strategy,</Mark> not <Mark kind="strike">three phrasings of one idea.</Mark> Short sentences. Plain words. Social posts and ads a 13-year-old could follow, because premium comes from restraint, not vocabulary.</p></li>
+      <li class="slip6"><b aria-hidden="true">6</b><h2>Check</h2><div><p>Every piece passes 35 checks before you see it, including:</p>
+        <ul>{checks.map((c, k) => <li style={`--i:${k}`}><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M2 15c4 2 6 5 8 9C14 14 20 7 28 2" /></svg>{c}</li>)}</ul></div></li>
+      <li class="out7"><b aria-hidden="true">7</b><h2>Deliver</h2><p>Clean copy, formatted for where it's going. A separate file with sources, notes and what to test.</p></li>
+    </ol>
+  </div></section>
+
+  <Puzzle />
+
+  <Mistakes />
+
+  <section class="stock s-lilac sec wont"><div class="wrap">
+    <Folio page="D4" desk="Public Notice" />
+    <h2>What we won't do</h2>
+    <ol>{wontDo.map((w) => <li>{w}</li>)}</ol>
+  </div></section>
+
+  <section class="stock s-beige pen-end"><div class="wrap">
+    <Photo name="engraving-verse" sizes="(max-width:860px) 100vw, 70vw" />
+    <div><h2>See the process on <Mark kind="ring">your own words.</Mark></h2><a class="btn" href="/start">Book a Working Session</a></div>
+  </div></section>
+</Base>

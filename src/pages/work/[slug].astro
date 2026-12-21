@@ -1,0 +1,32 @@
+---
+import '../../styles/inner.css';
+import Base from '../../layouts/Base.astro';
+import Folio from '../../components/Folio.astro';
+import { cases, type CaseStudy } from '../../data/site';
+export function getStaticPaths() {
+  return cases.map((c, i) => ({ params: { slug: c.slug }, props: { c, next: cases[(i + 1) % cases.length] } }));
+}
+interface Props { c: CaseStudy; next: CaseStudy }
+const { c, next } = Astro.props;
+---
+<Base title={`${c.title} | VRYKS Copy`} description={c.description} fonts={['banner']} stock="s-white">
+  <article class="stock s-white case sec"><div class="wrap">
+    <Folio page="E1" desk="Investigation" />
+    <h1>{c.title}</h1>
+    <p class="by">{c.brandType} · {c.market} · {c.wrote}</p>
+    <div class="c-before"><h2>What the old copy said.</h2><blockquote><p>{c.before}</p></blockquote></div>
+    <div class="c-cols">
+      <div><h2>What was wrong</h2><p>{c.wrong}</p></div>
+      <div><h2>What we decided</h2><p>{c.decided}</p></div>
+      <div><h2>What we wrote</h2><p>{c.pieces}</p></div>
+    </div>
+    <h2>What happened</h2>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Period</th></tr></thead>
+      <tbody>{c.metrics.map((m) => <tr><th scope="row">{m.name}</th><td>{m.before}</td><td>{m.after}</td><td>{m.period}</td></tr>)}</tbody>
+    </table></div>
+    {c.testimonial && <blockquote class="said"><p>{c.testimonial.quote}</p><footer>{c.testimonial.name}, {c.testimonial.role}, {c.testimonial.brand}</footer></blockquote>}
+  </div></article>
+  <section class="stock s-beige closer"><div class="wrap"><h2>Want words that work this hard?</h2>
+    <div class="btns"><a class="btn" href="/start">Book a Working Session</a>{next.slug !== c.slug && <a class="btn alt" href={`/work/${next.slug}`}>Next case</a>}</div></div></section>
+</Base>
