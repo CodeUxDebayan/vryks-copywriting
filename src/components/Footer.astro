@@ -1,7 +1,8 @@
 ---
 import { nav, site } from '../data/site';
+import EasternEdition from './EasternEdition.astro';
 const { full = false } = Astro.props;
-const sisters = [['VRYKS Marketing', site.urls.marketing], ['VRYKS Design', site.urls.design], ['VRYKS Art Direction', site.urls.artDirection], ['VRYKS Creative Direction', site.urls.creativeDirection]] as const;
+const sisters = [['VRYKS Marketing', site.urls.marketing], ['VRYKS Design', site.urls.design], ['VRYKS Website', site.urls.website], ['VRYKS Ads', site.urls.ads]] as const;
 ---
 <footer class:list={['stock s-black', full ? 'full' : 'brief']}>
   <div class="wrap">
@@ -18,7 +19,8 @@ const sisters = [['VRYKS Marketing', site.urls.marketing], ['VRYKS Design', site
     <ul class="sisters">
       {sisters.map(([n, u]) => { const t = n.replace('VRYKS ', ''); return <li>{u ? <a href={u}><b>VRYKS</b><span>{t}</span></a> : <span class="mark"><b>VRYKS</b><span>{t}</span></span>}</li>; })}
     </ul>
-    {site.urls.studio && <p class="need"><a href={site.urls.studio}>The whole studio</a></p>}
+    <EasternEdition />
+    {site.urls.studio && <p class="need"><a href={site.urls.studio}>The whole studio at vryks.com</a></p>}
   </div>
   {full && <div class="giant" aria-hidden="true">Vryks Copy</div>}
   <p class="legal wrap">© VRYKS {new Date().getFullYear()}</p>

@@ -3,18 +3,19 @@
  * null or [] means "not supplied yet": the site leaves it out instead of inventing it.
  */
 export const site = {
-  contactEmail: null as string | null,
+  contactEmail: 'contact@vryks.com' as string | null,
   /** URL that accepts the booking form as a POST (Formspree, your own API...). */
   formEndpoint: null as string | null,
   /** e.g. "one working day" */
   responseTime: null as string | null,
   budgetBands: [] as string[],
   urls: {
-    marketing: null as string | null,
-    design: null as string | null,
-    artDirection: null as string | null,
-    creativeDirection: null as string | null,
-    studio: null as string | null,
+    marketing: 'https://marketing.vryks.com' as string | null,
+    design: 'https://design.vryks.com' as string | null,
+    website: 'https://website.vryks.com' as string | null,
+    ads: 'https://ads.vryks.com' as string | null,
+    scripting: 'https://scripting.vryks.com' as string | null,
+    studio: 'https://vryks.com' as string | null,
   },
   /** Black-on-transparent SVG or PNG files in /public/logos */
   clientLogos: [] as { name: string; src: string }[],

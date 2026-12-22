@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Menu from '../components/Menu.astro';
 import Footer from '../components/Footer.astro';
-import { nav } from '../data/site';
+import { nav, site } from '../data/site';
 interface Props { title: string; description: string; home?: boolean; fonts?: string[]; noindex?: boolean; stock?: string }
 const { title, description, home = false, fonts = ['banner'], noindex = false, stock = 's-beige' } = Astro.props;
 const links = ['/what-we-write', '/scripts', '/how-we-write', '/work', '/faq'].map((h) => nav.find((n) => n.href === h)!);
@@ -28,6 +28,7 @@ const here = Astro.url.pathname.replace(/\/$/, '') || '/';
     <button type="button" data-menu aria-haspopup="dialog"><i aria-hidden="true"></i>Menu</button>
     <nav aria-label="Main">{links.map((l) => <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>)}</nav>
     <a class="bar-name" href="/" aria-label="Vryks Copy, home">Vryks Copy</a>
+    {site.urls.scripting && <a class="bar-east" href={site.urls.scripting} rel="noopener" aria-label="Scripting, the Eastern edition (opens scripting.vryks.com)"><b aria-hidden="true">V</b>Scripting <span aria-hidden="true">&nearr;</span></a>}
     <a class="bar-cta" href="/start">Book a Working Session</a>
   </header>
   <main id="main"><slot /></main>
@@ -45,8 +46,11 @@ const here = Astro.url.pathname.replace(/\/$/, '') || '/';
   .bar nav a:hover,.bar nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
   .bar-name{position:absolute;left:50%;transform:translateX(-50%);font:400 27px/1 var(--nameplate);text-decoration:none}
   .bar.quiet .bar-name{visibility:hidden}
-  .bar-cta{margin-left:auto;background:var(--ink);color:var(--paper);align-self:stretch;display:grid;place-items:center;padding:0 var(--edge) 0 20px;margin-right:calc(-1*var(--edge));text-decoration:none;font-weight:600}
+  .bar-east{margin-left:auto;display:flex;align-items:center;gap:8px;text-decoration:none;padding:12px 0;font-weight:600}
+  .bar-east b{display:grid;place-items:center;width:22px;height:22px;background:var(--red);color:#efe6d0;font:400 15px/1 var(--nameplate);border-radius:3px;transform:rotate(4deg)}
+  .bar-east:hover{text-decoration:underline;text-decoration-thickness:2px}
+  .bar-cta{background:var(--ink);color:var(--paper);align-self:stretch;display:grid;place-items:center;padding:0 var(--edge) 0 20px;margin-right:calc(-1*var(--edge));text-decoration:none;font-weight:600}
   .bar-cta:hover{text-decoration:underline}
   @media(max-width:1180px){.bar nav{display:none}}
-  @media(max-width:560px){.bar{gap:12px;font-size:14px}.bar-name{font-size:21px;left:41%}.bar-cta{padding-inline:12px 14px;max-width:138px;text-align:center;line-height:1.1}}
+  @media(max-width:560px){.bar-east{display:none}.bar-cta{margin-left:auto}.bar{gap:12px;font-size:14px}.bar-name{font-size:21px;left:41%}.bar-cta{padding-inline:12px 14px;max-width:138px;text-align:center;line-height:1.1}}
 </style>
