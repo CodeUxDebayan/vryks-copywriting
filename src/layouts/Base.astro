@@ -6,17 +6,26 @@ import { nav, site } from '../data/site';
 interface Props { title: string; description: string; home?: boolean; fonts?: string[]; noindex?: boolean; stock?: string }
 const { title, description, home = false, fonts = ['banner'], noindex = false, stock = 's-beige' } = Astro.props;
 const links = ['/what-we-write', '/scripts', '/how-we-write', '/work', '/faq'].map((h) => nav.find((n) => n.href === h)!);
-const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
+const here =Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{title}</title><meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
   <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} /><meta property="og:site_name" content="VRYKS Copy" /><meta property="og:locale" content="en" />
+  <meta property="og:image" content={ogImage} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="VRYKS Copy, a copywriting studio" />
+  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} />
+  {home && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'VRYKS Copy', url: canonical, image: ogImage, description, ...(site.contactEmail && { email: site.contactEmail }) })} />}
   <meta name="theme-color" content="#ddd2bc" />
   {noindex && <meta name="robots" content="noindex" />}
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   {fonts.map((f) => <link rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossorigin />)}
   <script is:inline>document.documentElement.classList.add('js');for(const e of['pageswap','pagereveal'])addEventListener(e,(v)=>{const t=v.viewTransition;if(t)for(const k of['ready','finished'])t[k].catch(()=>{})})</script>
   <script is:inline>try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&(!navigator.webdriver||/[?&]loader/.test(location.search)))document.documentElement.classList.add('ld')}catch(e){}</script>

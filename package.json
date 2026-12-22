@@ -10,6 +10,7 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/inter-tight": "^5.3.1",
     "@fontsource-variable/league-gothic": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
