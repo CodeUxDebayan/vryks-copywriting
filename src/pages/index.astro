@@ -8,6 +8,7 @@ import Almanac from '../components/ed/Almanac.astro';
 import Pencil from '../components/ed/Pencil.astro';
 import AdWall from '../components/ed/AdWall.astro';
 import Comic from '../components/ed/Comic.astro';
+import StickerSheet from '../components/ed/StickerSheet.astro';
 import Society from '../components/ed/Society.astro';
 import { site, banned, steps, homeFaq, wontDo } from '../data/site';
 
@@ -48,7 +49,7 @@ const table = [
 ];
 const bland = ['The same openers.', 'The same three-part lists.', 'The same promise to "transform" something.'];
 ---
-<Base title="Copywriting, Content and Scriptwriting Studio | VRYKS Copy" home fonts={['banner', 'nameplate']}
+<Base title="Copywriting, Content and Scriptwriting Studio | VRYKS Copy" home fonts={['gothic', 'banner', 'text', 'nameplate']}
   description="VRYKS Copy writes websites, ads, reel and film scripts, content, emails and founder posts. Researched first, in your voice, checked on 35 points.">
 
   <!-- HARD NEWS -->
@@ -254,6 +255,7 @@ const bland = ['The same openers.', 'The same three-part lists.', 'The same prom
   </section>
 
   <!-- FICTION TEASER -->
+  <StickerSheet limit={10} folio={false} />
   <section class="stock s-beige teaser"><div class="wrap">
     <p class="t-k">Fiction · The Supplement, page S2</p>
     <h2>Priced by the letter</h2>

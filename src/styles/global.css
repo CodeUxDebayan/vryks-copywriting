@@ -1,11 +1,14 @@
 @font-face{font-family:Nameplate;src:url(/fonts/nameplate.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gothic Fallback";src:local("Impact"),local("Arial Narrow");size-adjust:70.5%}
+@font-face{font-family:Goudy;src:url(/fonts/goudy.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Goudy;font-style:italic;src:url(/fonts/goudy-i.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Banner;src:url(/fonts/banner.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Didone;src:url(/fonts/didone.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Didone;font-style:italic;src:url(/fonts/didone-i.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Text;font-weight:400 700;src:url(/fonts/text.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Text;font-weight:400 700;font-style:italic;src:url(/fonts/text-i.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Tabloid;src:url(/fonts/tabloid.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Gothic;src:url(/fonts/gothic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Gothic;src:url(/fonts/gothic.woff2) format("woff2");font-display:block}
 @font-face{font-family:Grotesk;font-weight:400 700;src:url(/fonts/grotesk.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Wood;src:url(/fonts/wood.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Fell;src:url(/fonts/fell.woff2) format("woff2");font-display:swap}
@@ -20,9 +23,9 @@
 :root{
   --ink:#15130f;--paper:#ddd2bc;
   --beige:#ddd2bc;--white:#f6f4ee;--salmon:#f4d3c0;--butter:#f3e6b0;--mint:#cbe0cd;--blue:#c9dce6;--lilac:#dcd3e6;--black:#12110f;
-  --banner:Banner,BannerFallback,Impact,serif;--didone:Didone,Didot,"Bodoni 72",serif;--text:Text,Georgia,serif;
-  --tabloid:Tabloid,Impact,sans-serif;--gothic:Gothic,Impact,sans-serif;--grotesk:Grotesk,"Helvetica Neue",Helvetica,Arial,sans-serif;
-  --nameplate:Nameplate,"Old English Text MT",serif;--script:Script,"Courier New",monospace;--wood:Wood,Rockwell,serif;--fell:Fell,Georgia,serif;
+  --banner:Banner,BannerFallback,Impact,serif;--didone:Goudy,"Goudy Old Style","Palatino Linotype",Georgia,serif;--text:Text,Georgia,serif;
+  --tabloid:Tabloid,Impact,sans-serif;--gothic:Gothic,"Gothic Fallback",Impact,sans-serif;--grotesk:Grotesk,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --goudy:Goudy,"Goudy Old Style","Palatino Linotype",Georgia,serif;--nameplate:Nameplate,"Old English Text MT",serif;--script:Script,"Courier New",monospace;--wood:Wood,Rockwell,serif;--fell:Fell,Georgia,serif;
   --page:min(100vw - 2*var(--edge),1480px);--edge:clamp(16px,3vw,44px);--gap:clamp(16px,2vw,32px);--sec:clamp(56px,8vw,120px);
   --comic-title:ComicTitle,Impact,sans-serif;--comic:Comic,"Comic Sans MS",sans-serif;--marker:Marker,"Segoe Print",cursive;
   /* accents: spot colours for comics, cut-outs and the odd mark; never body text */
@@ -90,3 +93,44 @@ html.js [data-print].in{clip-path:inset(-2%);opacity:1;transform:none;transition
   *,*::before,*::after,::view-transition-new(root){animation:none!important;transition-duration:0s!important}
 }
 @media(max-width:760px){.folio{grid-template-columns:1fr auto}.folio b{order:-1}.folio span:last-child{display:none}.folio span{text-align:right}}
+
+/* ---------- die-cut stickers: white border, soft shadow, a corner that lifts on hover ---------- */
+.sk{position:relative;display:block;max-width:min(300px,86vw);font:400 var(--s,20px)/.98 var(--f,var(--grotesk));text-transform:none;color:var(--ink);rotate:var(--r,0deg);transition:transform .3s var(--stop,ease),rotate .3s var(--stop,ease),filter .3s;filter:drop-shadow(0 1px 1px #0005) drop-shadow(0 3px 5px #0002)}
+.sk:hover{rotate:0deg;transform:translateY(-3px) scale(1.04);filter:drop-shadow(0 2px 2px #0005) drop-shadow(0 8px 10px #0003)}
+.sk-t span{display:block;text-align:center;-webkit-text-stroke:.3em #fff;paint-order:stroke fill;letter-spacing:.005em}
+.sk-t.red span{color:var(--red)}
+.sk-b,.sk-w,.sk-y,.sk-c{border:.3em solid #fff;border-radius:.35em;padding:.45em .6em;text-align:center}
+.sk-b{background:var(--ink);color:#fff;text-transform:uppercase}
+.sk-w{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);padding:.6em .8em}
+.sk-y{background:var(--yellow);color:var(--ink);text-transform:uppercase;letter-spacing:.12em;font-weight:700;border-radius:.2em}
+.sk-c{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 .14em var(--ink);border-radius:50%;aspect-ratio:1;display:grid;place-items:center;width:clamp(96px,9vw,132px);padding:.5em;text-transform:uppercase}
+.sk-c.red{box-shadow:inset 0 0 0 .14em var(--red);color:var(--red)}
+.sk-b::after,.sk-w::after,.sk-y::after{content:"";position:absolute;right:-.3em;bottom:-.3em;width:0;height:0;background:linear-gradient(135deg,#f4f1ea 50%,#b9b4a8 50%);box-shadow:-2px -2px 3px #0003;border-top-left-radius:.3em;transition:width .25s var(--stop,ease),height .25s var(--stop,ease)}
+.sk-b:hover::after,.sk-w:hover::after,.sk-y:hover::after{width:.9em;height:.9em}
+@media(prefers-reduced-motion:reduce){.sk,.sk::after{transition:none!important}}
+
+/* ---------- quiet scroll motion: only where the browser can tie it to scroll, never for reduced motion ---------- */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+  @keyframes settle{from{transform:scale(1.07)}}
+  .auto .ph>img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+  .cover .ph>img{animation:none}
+}
+@supports(animation-timeline:scroll()){
+  @keyframes read{to{transform:scaleX(1)}}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:3px;background:var(--red);transform:scaleX(0);transform-origin:0 0;z-index:70;pointer-events:none;animation:read linear both;animation-timeline:scroll(root)}
+}}
+
+/* ---------- loader: shown once per session, covers the page for a beat, never takes a click ---------- */
+@property --ld{syntax:"<integer>";inherits:false;initial-value:0}
+.loader{display:none}
+html.ld .loader{display:grid;place-content:center;justify-items:center;gap:16px;position:fixed;inset:0;z-index:999;background:#ddd2bc url(/grain.png);background-size:160px;color:#14110d;pointer-events:none;animation:ld-out .55s cubic-bezier(.7,0,.2,1) 2s forwards}
+.loader b{font:400 clamp(44px,9vw,120px)/1 var(--nameplate)}
+.loader i{display:block;width:min(64vw,440px);height:3px;background:currentColor;transform-origin:0 0;animation:ld-rule 1.9s cubic-bezier(.3,.7,.2,1) both}
+.loader span{font:600 13px/1 var(--grotesk);letter-spacing:.22em;text-transform:uppercase;counter-reset:n var(--ld);animation:ld-n 1.9s linear both}
+.loader span::before{content:"Going to press \00b7  " counter(n) "%"}
+@keyframes ld-rule{from{transform:scaleX(0)}}
+@keyframes ld-n{to{--ld:100}}
+@keyframes ld-out{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+
+/* print-on-scroll added later to elements that had no motion of their own: roomier clip so descenders and italics aren't cut */
+html.js [data-print].auto.in{clip-path:inset(-25% -3%)}

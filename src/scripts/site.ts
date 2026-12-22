@@ -4,6 +4,21 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const io = new IntersectionObserver((es) => {
   for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }, { rootMargin: '0px 0px -12% 0px' });
+// Printing on scroll, added only where nothing animates yet: headings wipe on like a line of type, the lede and figures land after.
+// Anything that already has its own motion (data-print, a transition, an animation, a pinned track) is left exactly as it was.
+const moves = (el: HTMLElement) => {
+  const c = getComputedStyle(el);
+  return c.animationName !== 'none' || /clip-path|opacity|transform|all/.test(c.transitionProperty) && parseFloat(c.transitionDuration) > 0;
+};
+document.querySelectorAll<HTMLElement>('main>section:not(.front):not(.cover):not([data-track]):not(.reprint)').forEach((sec) => {
+  let i = 0;
+  sec.querySelectorAll<HTMLElement>('h2, h2 + p, .top > p, figure').forEach((el) => {
+    if (el.dataset.print || el.matches('.sr') || el.closest('[data-print],[data-track],.sk') || el.querySelector('[data-print]') || moves(el)) return;
+    el.dataset.print = el.matches('h2') ? 'wipe' : 'land';
+    el.classList.add('auto');
+    if (!el.matches('h2')) el.style.setProperty('--i', String(++i));
+  });
+});
 // Watch the parent: a fully clipped element reports no intersection of its own.
 const byParent = new Map<Element, Element[]>();
 document.querySelectorAll('[data-print]').forEach((el) => {

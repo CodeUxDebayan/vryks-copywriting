@@ -1,0 +1,81 @@
+---
+/* A sheet of die-cut stickers: the same wit as the rest of the paper, one line each. */
+import Folio from '../Folio.astro';
+import Photo from '../Photo.astro';
+import { torn } from '../../lib/torn';
+interface Props { limit?: number; folio?: boolean }
+const { limit = 99, folio = true } = Astro.props;
+// k: text die-cut, b: black label, w: white card, y: yellow tape, c: round badge. f: type face. r: tilt.
+const all = [
+  { k: 't', f: 'gothic', s: 'clamp(34px,3.4vw,54px)', r: -3, t: 'Say one true thing.' },
+  { k: 'b', f: 'tabloid', s: 'clamp(18px,1.7vw,26px)', r: 2, t: 'No adjectives were harmed' },
+  { k: 'w', f: 'grotesk', s: 'clamp(13px,1.1vw,16px)', r: -2, t: 'Plain is a compliment.' },
+  { k: 't', f: 'marker', s: 'clamp(30px,3.2vw,50px)', r: 4, c: 'red', t: 'Book now.' },
+  { k: 'c', f: 'tabloid', s: 'clamp(15px,1.4vw,20px)', r: -6, t: '35 checks on every piece' },
+  { k: 't', f: 'tabloid', s: 'clamp(24px,2.4vw,38px)', r: -2, t: 'Make it shorter.' },
+  { k: 'y', f: 'grotesk', s: 'clamp(11px,.95vw,14px)', r: -4, t: 'Caution: contains verbs' },
+  { k: 'b', f: 'gothic', s: 'clamp(26px,2.6vw,40px)', r: -1, t: 'Fun fact: the footer is read by lawyers.' },
+  { k: 't', f: 'didone', s: 'clamp(26px,2.6vw,42px)', r: 3, t: 'Ask once.' },
+  { k: 'w', f: 'gothic', s: 'clamp(22px,2.2vw,34px)', r: 2, t: 'Things to do today: 1) Cut. 2) Cut again.' },
+  { k: 'c', f: 'marker', s: 'clamp(22px,2.2vw,34px)', r: 5, c: 'red', t: 'Copy that.' },
+  { k: 't', f: 'tabloid', s: 'clamp(20px,2vw,32px)', r: -3, t: 'I like short sentences and maybe 3 people.' },
+  { k: 'b', f: 'grotesk', s: 'clamp(13px,1.1vw,16px)', r: 3, t: 'Half copy, half edit.' },
+  { k: 't', f: 'gothic', s: 'clamp(30px,3vw,48px)', r: 2, t: 'Not beige.' },
+  { k: 'w', f: 'didone', s: 'clamp(20px,1.9vw,30px)', r: -3, t: 'Does it come in blue?' },
+  { k: 'y', f: 'grotesk', s: 'clamp(11px,.95vw,14px)', r: 3, t: 'Synergy: not on our watch' },
+  { k: 't', f: 'marker', s: 'clamp(22px,2.2vw,34px)', r: -4, t: 'Sorry, I was editing.' },
+  { k: 'b', f: 'tabloid', s: 'clamp(18px,1.7vw,26px)', r: -2, t: "I'm not shy. I'm saving words." },
+  { k: 'c', f: 'gothic', s: 'clamp(22px,2.2vw,34px)', r: -4, t: 'Delete "very"' },
+  { k: 't', f: 'didone', s: 'clamp(22px,2.2vw,36px)', r: 2, t: "Today's good mood is sponsored by a full stop." },
+  { k: 'w', f: 'grotesk', s: 'clamp(13px,1.1vw,16px)', r: 2, t: "Don't say passionate. Show the bread." },
+  { k: 't', f: 'gothic', s: 'clamp(28px,2.8vw,44px)', r: -2, c: 'red', t: 'Stop shouting!' },
+  { k: 'b', f: 'gothic', s: 'clamp(24px,2.4vw,38px)', r: 3, t: 'Professional re-reader' },
+  { k: 'w', f: 'marker', s: 'clamp(16px,1.5vw,22px)', r: -3, t: 'Draft one is for you. Draft two is for them.' },
+];
+const items = all.slice(0, limit);
+// The collage behind the sheet: torn scraps of newsprint, placed by percent so it fills any height. k picks the style; p adds a photo.
+const scraps = [
+  { x: -3, y: 2, w: 30, r: -4, k: 'np', h: 'The Daily Draft', p: 'newsroom' },
+  { x: 24, y: -2, w: 24, r: 3, k: 'tb', h: 'STOP THE PRESSES' },
+  { x: 46, y: 4, w: 26, r: -2, k: 'dd', h: 'Adjective spotted again, third time this week', p: 'newsboy' },
+  { x: 70, y: -1, w: 32, r: 4, k: 'go', h: 'Words are free now' },
+  { x: 2, y: 30, w: 24, r: 3, k: 'dd', h: 'Local writer cuts 34 words, feels lighter' },
+  { x: 22, y: 34, w: 30, r: -3, k: 'fe', h: 'The comma that saved a town', p: 'press' },
+  { x: 50, y: 32, w: 22, r: 5, k: 'tb', h: 'EXTRA! EXTRA!' },
+  { x: 70, y: 30, w: 30, r: -2, k: 'np', h: 'Plain English Wins', p: 'reader-peek' },
+  { x: -2, y: 62, w: 32, r: -3, k: 'go', h: 'No synergy today' },
+  { x: 26, y: 66, w: 26, r: 4, k: 'dd', h: 'Reader finds verb, keeps it' },
+  { x: 50, y: 62, w: 30, r: -4, k: 'fe', h: 'Footer read by lawyers, report says', p: 'reader' },
+  { x: 76, y: 64, w: 26, r: 3, k: 'tb', h: 'BEIGE SALES FALL' },
+];
+---
+<section class="stock s-white sec sheet" aria-label="A sheet of stickers">
+  <div class="collage" aria-hidden="true">
+    {scraps.map((c, n) => (
+      <div class:list={['scrap', c.k]} style={`left:${c.x}%;top:${c.y}%;width:${c.w}%;--r:${c.r}deg;clip-path:${torn(n + 7, 1.8, 5)}`}>
+        <h3>{c.h}</h3>
+        {c.p && <Photo name={c.p} class="sp" sizes="30vw" ink={false} q={40} />}
+        <i class="txt"></i>
+      </div>))}
+  </div>
+  <div class="wrap">
+    {folio && <Folio page="S10" desk="The Sticker Sheet" />}
+    <ul>{items.map((i, n) => <li class:list={['sk', `sk-${i.k}`, i.c]} style={`--r:${i.r}deg;--f:var(--${i.f});--s:${i.s};--d:${n * 45}ms`}><span>{i.t}</span></li>)}</ul>
+  </div>
+</section>
+<style>
+  .sheet{position:relative;overflow:hidden;background:#d6cfbd url(/grain.png);background-size:160px;padding-block:clamp(10px,2vw,30px) clamp(40px,6vw,90px)}
+  .sheet :global(.folio){position:relative;z-index:2;background:var(--paper)}
+  .wrap{position:relative;z-index:1}
+  ul{list-style:none;margin:0;padding:clamp(30px,5vw,80px) 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(14px,2.2vw,32px) clamp(16px,2.6vw,40px)}
+  .collage{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .scrap{position:absolute;background:#f3eee2 url(/grain.png);background-size:160px;padding:16px 16px 18px;transform:rotate(var(--r));filter:grayscale(1) contrast(.85) brightness(1.06);opacity:.6}
+  .scrap h3{color:#5a554a;margin:0 0 8px;font:400 clamp(18px,2.2vw,34px)/.98 var(--didone);text-transform:none}
+  .txt{display:block;height:clamp(48px,6vw,96px);background:repeating-linear-gradient(#2a2620 0 2px,transparent 2px 7px);opacity:.38;margin-top:8px;-webkit-mask:linear-gradient(90deg,#000 0 46%,transparent 46% 50%,#000 50%)}
+  .scrap :global(.sp){display:block;aspect-ratio:3/2;filter:contrast(1.25)}
+  .np{background-color:#ece5d2}.np h3{font:400 clamp(24px,3vw,46px)/1 var(--nameplate);text-align:center;border-block:2px solid;padding:4px 0}
+  .tb{background-color:#16140f;color:#f1ede3}.tb h3{font:400 clamp(24px,3.2vw,50px)/.9 var(--tabloid)}.tb .txt{background:repeating-linear-gradient(#f1ede3 0 2px,transparent 2px 7px)}
+  .go h3{font:400 clamp(28px,3.6vw,56px)/.9 var(--gothic);text-transform:uppercase;border-top:5px solid;padding-top:6px}
+  .fe{background-color:#e9dcbc}.fe h3{font:400 clamp(20px,2.4vw,36px)/1 var(--fell);text-align:center}
+  .dd h3{border-bottom:3px double;padding-bottom:6px}
+</style>

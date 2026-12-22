@@ -19,8 +19,10 @@ const here = Astro.url.pathname.replace(/\/$/, '') || '/';
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   {fonts.map((f) => <link rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossorigin />)}
   <script is:inline>document.documentElement.classList.add('js');for(const e of['pageswap','pagereveal'])addEventListener(e,(v)=>{const t=v.viewTransition;if(t)for(const k of['ready','finished'])t[k].catch(()=>{})})</script>
+  <script is:inline>try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&(!navigator.webdriver||/[?&]loader/.test(location.search)))document.documentElement.classList.add('ld')}catch(e){}</script>
 </head>
 <body>
+  <div class="loader" aria-hidden="true"><b>Vryks Copy</b><i></i><span></span></div>
   <a class="skip" href="#main">Skip to the page</a>
   <header class:list={['bar stock', stock, home && 'quiet']}>
     <button type="button" data-menu aria-haspopup="dialog"><i aria-hidden="true"></i>Menu</button>

@@ -27,6 +27,7 @@ const reels = [
   ['seamless', 'holistic', 'scalable', 'intuitive', 'next-level', 'data-driven'],
   ['solutions', 'journeys', 'synergies', 'experiences', 'ecosystems', 'possibilities'],
 ];
+import StickerSheet from '../components/ed/StickerSheet.astro';
 ---
 <Base title="The Supplement: Stories, Puzzles and Odd Facts About Words | VRYKS Copy" fonts={['nameplate', 'marker']} stock="s-beige"
   description="A short story, misquoted quotes, horoscopes for homepages and a machine that writes bad headlines. The weekend section of VRYKS Copy.">
@@ -47,7 +48,7 @@ const reels = [
           <article><h2>Seamless Solutions Unlock New Possibilities</h2><h3>Company calls it "a new era"</h3>
             <p>The new platform is designed to empower users on their journey. A spokesperson confirmed it was cutting-edge and declined to say which edge.</p></article>
         </div>
-        <div class="c-pic"><Photo name="newsroom" eager sizes="(max-width:860px) 100vw, 50vw" pos="50% 40%" /></div>
+        <div class="c-pic"><Photo name="newsroom" eager q={40} sizes="(max-width:860px) 100vw, 50vw" pos="50% 40%" /></div>
         <div class="c-col">
           <article><h2>Brand Announces Passion for Quality</h2><h3>Customers unable to tell</h3>
             <p>The brand said it was committed to excellence, as it has said every year on its About page. Competitors responded by saying the same thing.</p></article>
@@ -213,6 +214,8 @@ const reels = [
       </div>
     </div>
   </section>
+
+  <StickerSheet />
 
   <!-- AN ADVERT WITH NOTHING IN IT -->
   <section class="stock s-white blank">

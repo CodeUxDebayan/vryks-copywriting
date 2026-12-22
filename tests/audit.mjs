@@ -1,6 +1,6 @@
 // Contrast, reduced motion and no-JS. node tests/audit.mjs [base] [menu-shot-prefix]
 import { chromium } from '@playwright/test';
-const base = process.argv[2] ?? 'http://127.0.0.1:4331', out = process.argv[3];
+const base = process.argv[2] ?? 'http://127.0.0.1:4321', out = process.argv[3];
 const routes = ['/', '/what-we-write', '/scripts', '/how-we-write', '/work', '/work-with-us', '/faq', '/start', '/nope', '/supplement'];
 const b = await chromium.launch({ channel: 'chrome' });
 // Solid-background estimate: text over photos or grain images still needs eyes.

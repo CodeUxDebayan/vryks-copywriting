@@ -6,6 +6,7 @@
 .dateline{display:flex;justify-content:space-between;border-block:1px solid;padding:5px 0 6px;font-size:15px;line-height:1.2;min-height:30px}
 .front h1{font-family:var(--banner);line-height:.86;text-transform:uppercase;padding:.02em 0 12px;--w:min(100vw - 2*var(--edge),1480px)}
 .front h1 span{display:block;white-space:nowrap;font-size:calc(var(--w)*.0815);margin-top:.12em}
+.front h1 span:not(.b){font-family:var(--gothic);font-size:calc(var(--w)*.123);line-height:.9;margin-top:.1em}
 .front h1 .b{font-size:calc(var(--w)*.117);margin-top:.05em}
 .lead{display:grid;grid-template-columns:3fr 6.2fr 3.6fr;gap:var(--gap);padding:var(--gap) 0 clamp(28px,4vw,56px)}
 .deck{display:flex;flex-direction:column;gap:18px;border-right:1px solid;padding-right:var(--gap)}
@@ -23,6 +24,7 @@
   .mast{grid-template-columns:1fr;justify-items:center}.ear{display:none}.mast .name{font-size:19vw}
   .dateline span:not([data-today]){display:none}.dateline{justify-content:center}
   .front h1 span,.front h1 .b{white-space:normal;font-size:19.2vw;line-height:.84;margin-top:.06em}
+  .front h1 span:not(.b){font-size:22vw;line-height:.86;height:calc(2*.86*22vw + .06em)}
   .lead{grid-template-columns:1fr}.deck{border:0;padding:0}.press{aspect-ratio:4/3.4}
 }
 
@@ -93,7 +95,7 @@
 .old p{font:400 clamp(30px,5vw,76px)/1.2 Arial,sans-serif;color:#8f8672;text-align:center}
 .new{clip-path:inset(0 0 calc(100% - var(--q)*100%) 0)}
 .new h2{font:400 clamp(50px,10.2vw,164px)/.9 var(--didone);letter-spacing:-.035em}
-.new h2 i{display:block}
+.new h2 i{display:block;font-family:var(--goudy);font-weight:400}
 .new p{columns:2;column-gap:var(--gap);margin:clamp(22px,5vh,52px) 0 0 auto;max-width:44em;font-size:clamp(17px,1.35vw,21px)}
 .drum{position:absolute;left:0;right:0;height:92px;top:-92px;transform:translateY(calc(var(--q)*(100vh - var(--bar) + 92px)));background:linear-gradient(#0c0b0a,#3b3831 22%,#a9a498 34%,#4a463e 46%,#14130f 78%,#050504)}
 @media(max-width:760px){.new p{columns:1}.new h2{font-size:17vw}}
@@ -246,3 +248,5 @@
 .t-p{font-size:clamp(18px,1.45vw,22px);line-height:1.5;-webkit-mask:linear-gradient(#000 55%,#0000);mask:linear-gradient(#000 55%,#0000)}
 .teaser a{grid-column:2;font:700 15px/1.2 var(--grotesk);text-transform:uppercase;letter-spacing:.06em}
 @media(max-width:760px){.teaser .wrap{grid-template-columns:1fr}.teaser a{grid-column:1}}
+/* Off-screen sections skip layout and paint until near the viewport; "auto" remembers the real height once rendered. Not on pages with sticky stacks (it breaks them). */
+main>section:not(.front):not([data-track]){content-visibility:auto;contain-intrinsic-size:auto 1500px}

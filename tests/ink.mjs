@@ -1,6 +1,6 @@
 // Finds letters whose ink leaves a box that clips it, or the screen. node tests/ink.mjs [base]
 import { chromium } from '@playwright/test';
-const base = process.argv[2] ?? 'http://127.0.0.1:4331';
+const base = process.argv[2] ?? 'http://127.0.0.1:4321';
 const b = await chromium.launch({ channel: 'chrome' });
 for (const w of [360, 390, 768, 1024, 1440, 1920]) for (const r of ['/', '/what-we-write', '/scripts', '/how-we-write', '/work', '/work-with-us', '/faq', '/start', '/nope', '/supplement']) {
   const p = await b.newPage({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' }); await p.goto(base + r, { waitUntil: 'networkidle' });

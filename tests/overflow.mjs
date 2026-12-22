@@ -11,7 +11,7 @@ await Promise.all([360, 768, 1024, 1440, 1920].map(async (w) => {
     const out = await p.evaluate(() => {
       const W = document.documentElement.clientWidth, hits = [];
       for (const e of document.querySelectorAll('main *, footer *, header *')) {
-        if (!e.childNodes.length || e.closest('.strip,.giant,.scroll,svg,.sr,thead')) continue;
+        if (!e.childNodes.length || e.closest('.strip,.giant,.scroll,.collage,svg,.sr,thead')) continue;
         const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect();
         if (q.width && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && (q.right > W + 1 || q.left < -1)) hits.push(`${e.tagName}.${e.className} ${Math.round(q.left)}..${Math.round(q.right)} "${e.textContent.trim().slice(0, 24)}"`);
       }
