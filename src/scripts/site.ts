@@ -1,5 +1,18 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
+/* photos still on their way get a thin feeding rule; eager (hero) images are never touched */
+const waitIO = new IntersectionObserver((es) => {
+  for (const e of es) {
+    if (!e.isIntersecting) continue;
+    const img = e.target as HTMLImageElement, box = img.parentElement!;
+    waitIO.unobserve(img);
+    if (img.complete) continue;
+    box.classList.add('wait');
+    for (const t of ['load', 'error']) img.addEventListener(t, () => box.classList.remove('wait'), { once: true });
+  }
+});
+document.querySelectorAll<HTMLImageElement>('.ph>img[loading=lazy]').forEach((img) => { if (!img.complete) waitIO.observe(img); });
+
 /* print-on-entry */
 const io = new IntersectionObserver((es) => {
   for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
